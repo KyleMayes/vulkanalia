@@ -3578,10 +3578,10 @@ pub struct ConformanceVersion {
     pub patch: u8,
 }
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkConvertCooperativeVectorMatrixInfoNV.html>
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkConvertCooperativeVectorMatrixInfoEXT.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug)]
-pub struct ConvertCooperativeVectorMatrixInfoNV {
+pub struct ConvertCooperativeVectorMatrixInfoEXT {
     pub s_type: StructureType,
     pub next: *const c_void,
     pub src_size: usize,
@@ -3592,17 +3592,17 @@ pub struct ConvertCooperativeVectorMatrixInfoNV {
     pub dst_component_type: ComponentTypeKHR,
     pub num_rows: u32,
     pub num_columns: u32,
-    pub src_layout: CooperativeVectorMatrixLayoutNV,
+    pub src_layout: CooperativeVectorMatrixLayoutEXT,
     pub src_stride: usize,
-    pub dst_layout: CooperativeVectorMatrixLayoutNV,
+    pub dst_layout: CooperativeVectorMatrixLayoutEXT,
     pub dst_stride: usize,
 }
 
-impl Default for ConvertCooperativeVectorMatrixInfoNV {
+impl Default for ConvertCooperativeVectorMatrixInfoEXT {
     #[inline]
     fn default() -> Self {
         Self {
-            s_type: StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV,
+            s_type: StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT,
             next: ptr::null(),
             src_size: usize::default(),
             src_data: DeviceOrHostAddressConstKHR::default(),
@@ -3612,16 +3612,16 @@ impl Default for ConvertCooperativeVectorMatrixInfoNV {
             dst_component_type: ComponentTypeKHR::default(),
             num_rows: u32::default(),
             num_columns: u32::default(),
-            src_layout: CooperativeVectorMatrixLayoutNV::default(),
+            src_layout: CooperativeVectorMatrixLayoutEXT::default(),
             src_stride: usize::default(),
-            dst_layout: CooperativeVectorMatrixLayoutNV::default(),
+            dst_layout: CooperativeVectorMatrixLayoutEXT::default(),
             dst_stride: usize::default(),
         }
     }
 }
 
-unsafe impl Send for ConvertCooperativeVectorMatrixInfoNV {}
-unsafe impl Sync for ConvertCooperativeVectorMatrixInfoNV {}
+unsafe impl Send for ConvertCooperativeVectorMatrixInfoEXT {}
+unsafe impl Sync for ConvertCooperativeVectorMatrixInfoEXT {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeMatrixFlexibleDimensionsPropertiesNV.html>
 #[repr(C)]
@@ -3775,10 +3775,10 @@ impl Default for CooperativeMatrixPropertiesNV {
 unsafe impl Send for CooperativeMatrixPropertiesNV {}
 unsafe impl Sync for CooperativeMatrixPropertiesNV {}
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorPropertiesNV.html>
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorPropertiesEXT.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
-pub struct CooperativeVectorPropertiesNV {
+pub struct CooperativeVectorPropertiesEXT {
     pub s_type: StructureType,
     pub next: *mut c_void,
     pub input_type: ComponentTypeKHR,
@@ -3789,11 +3789,11 @@ pub struct CooperativeVectorPropertiesNV {
     pub transpose: Bool32,
 }
 
-impl Default for CooperativeVectorPropertiesNV {
+impl Default for CooperativeVectorPropertiesEXT {
     #[inline]
     fn default() -> Self {
         Self {
-            s_type: StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV,
+            s_type: StructureType::COOPERATIVE_VECTOR_PROPERTIES_EXT,
             next: ptr::null_mut(),
             input_type: ComponentTypeKHR::default(),
             input_interpretation: ComponentTypeKHR::default(),
@@ -3805,8 +3805,8 @@ impl Default for CooperativeVectorPropertiesNV {
     }
 }
 
-unsafe impl Send for CooperativeVectorPropertiesNV {}
-unsafe impl Sync for CooperativeVectorPropertiesNV {}
+unsafe impl Send for CooperativeVectorPropertiesEXT {}
+unsafe impl Sync for CooperativeVectorPropertiesEXT {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCopyAccelerationStructureInfoKHR.html>
 #[repr(C)]
@@ -10312,6 +10312,33 @@ impl Default for HdrMetadataEXT {
 unsafe impl Send for HdrMetadataEXT {}
 unsafe impl Sync for HdrMetadataEXT {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkHdrSmpteSt209450GOOGLE.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct HdrSmpteSt209450GOOGLE {
+    pub s_type: StructureType,
+    pub next: *const c_void,
+    pub metadata_size: usize,
+    pub metadata: *const c_void,
+    pub power_preference: HdrSmpteSt209450PowerPreferenceGOOGLE,
+}
+
+impl Default for HdrSmpteSt209450GOOGLE {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::HDR_SMPTE_ST_209450_GOOGLE,
+            next: ptr::null(),
+            metadata_size: usize::default(),
+            metadata: ptr::null(),
+            power_preference: HdrSmpteSt209450PowerPreferenceGOOGLE::default(),
+        }
+    }
+}
+
+unsafe impl Send for HdrSmpteSt209450GOOGLE {}
+unsafe impl Sync for HdrSmpteSt209450GOOGLE {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkHdrVividDynamicMetadataHUAWEI.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -13662,7 +13689,7 @@ pub struct MetalSurfaceCreateInfoEXT {
     pub s_type: StructureType,
     pub next: *const c_void,
     pub flags: MetalSurfaceCreateFlagsEXT,
-    pub layer: *const CAMetalLayer,
+    pub layer: *mut CAMetalLayer,
 }
 
 impl Default for MetalSurfaceCreateInfoEXT {
@@ -13672,7 +13699,7 @@ impl Default for MetalSurfaceCreateInfoEXT {
             s_type: StructureType::METAL_SURFACE_CREATE_INFO_EXT,
             next: ptr::null(),
             flags: MetalSurfaceCreateFlagsEXT::default(),
-            layer: ptr::null(),
+            layer: ptr::null_mut(),
         }
     }
 }
@@ -15802,6 +15829,29 @@ impl Default for PhysicalDeviceCooperativeMatrixInfo2EXT {
 unsafe impl Send for PhysicalDeviceCooperativeMatrixInfo2EXT {}
 unsafe impl Sync for PhysicalDeviceCooperativeMatrixInfo2EXT {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub cooperative_matrix_arm_layouts: Bool32,
+}
+
+impl Default for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM,
+            next: ptr::null_mut(),
+            cooperative_matrix_arm_layouts: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {}
+unsafe impl Sync for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -15879,6 +15929,33 @@ impl Default for PhysicalDeviceCooperativeMatrixPropertiesNV {
 unsafe impl Send for PhysicalDeviceCooperativeMatrixPropertiesNV {}
 unsafe impl Sync for PhysicalDeviceCooperativeMatrixPropertiesNV {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeVectorFeaturesEXT.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceCooperativeVectorFeaturesEXT {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub cooperative_vector: Bool32,
+    pub cooperative_vector_training: Bool32,
+    pub cooperative_vector_robust_buffer_access: Bool32,
+}
+
+impl Default for PhysicalDeviceCooperativeVectorFeaturesEXT {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT,
+            next: ptr::null_mut(),
+            cooperative_vector: Bool32::default(),
+            cooperative_vector_training: Bool32::default(),
+            cooperative_vector_robust_buffer_access: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceCooperativeVectorFeaturesEXT {}
+unsafe impl Sync for PhysicalDeviceCooperativeVectorFeaturesEXT {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeVectorFeaturesNV.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -15904,10 +15981,10 @@ impl Default for PhysicalDeviceCooperativeVectorFeaturesNV {
 unsafe impl Send for PhysicalDeviceCooperativeVectorFeaturesNV {}
 unsafe impl Sync for PhysicalDeviceCooperativeVectorFeaturesNV {}
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeVectorPropertiesNV.html>
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeVectorPropertiesEXT.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
-pub struct PhysicalDeviceCooperativeVectorPropertiesNV {
+pub struct PhysicalDeviceCooperativeVectorPropertiesEXT {
     pub s_type: StructureType,
     pub next: *mut c_void,
     pub cooperative_vector_supported_stages: ShaderStageFlags,
@@ -15916,11 +15993,11 @@ pub struct PhysicalDeviceCooperativeVectorPropertiesNV {
     pub max_cooperative_vector_components: u32,
 }
 
-impl Default for PhysicalDeviceCooperativeVectorPropertiesNV {
+impl Default for PhysicalDeviceCooperativeVectorPropertiesEXT {
     #[inline]
     fn default() -> Self {
         Self {
-            s_type: StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV,
+            s_type: StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT,
             next: ptr::null_mut(),
             cooperative_vector_supported_stages: ShaderStageFlags::default(),
             cooperative_vector_training_float16_accumulation: Bool32::default(),
@@ -15930,8 +16007,8 @@ impl Default for PhysicalDeviceCooperativeVectorPropertiesNV {
     }
 }
 
-unsafe impl Send for PhysicalDeviceCooperativeVectorPropertiesNV {}
-unsafe impl Sync for PhysicalDeviceCooperativeVectorPropertiesNV {}
+unsafe impl Send for PhysicalDeviceCooperativeVectorPropertiesEXT {}
+unsafe impl Sync for PhysicalDeviceCooperativeVectorPropertiesEXT {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR.html>
 #[repr(C)]
@@ -18007,6 +18084,29 @@ impl Default for PhysicalDeviceExternalSciSyncFeaturesNV {
 unsafe impl Send for PhysicalDeviceExternalSciSyncFeaturesNV {}
 unsafe impl Sync for PhysicalDeviceExternalSciSyncFeaturesNV {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub external_semaphore_drm_syncobj: Bool32,
+}
+
+impl Default for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT,
+            next: ptr::null_mut(),
+            external_semaphore_drm_syncobj: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {}
+unsafe impl Sync for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceExternalSemaphoreInfo.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -18928,6 +19028,29 @@ impl Default for PhysicalDeviceGroupProperties {
 unsafe impl Send for PhysicalDeviceGroupProperties {}
 unsafe impl Sync for PhysicalDeviceGroupProperties {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub hdr_smpte_st209450: Bool32,
+}
+
+impl Default for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE,
+            next: ptr::null_mut(),
+            hdr_smpte_st209450: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {}
+unsafe impl Sync for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceHdrVividFeaturesHUAWEI.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -19528,6 +19651,33 @@ impl Default for PhysicalDeviceIndexTypeUint8Features {
 unsafe impl Send for PhysicalDeviceIndexTypeUint8Features {}
 unsafe impl Sync for PhysicalDeviceIndexTypeUint8Features {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceInfoPropertiesINTEL.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceInfoPropertiesINTEL {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub device_ip_version_arch: u32,
+    pub device_ip_version_release: u32,
+    pub device_ip_version_revision: u32,
+}
+
+impl Default for PhysicalDeviceInfoPropertiesINTEL {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL,
+            next: ptr::null_mut(),
+            device_ip_version_arch: u32::default(),
+            device_ip_version_release: u32::default(),
+            device_ip_version_revision: u32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceInfoPropertiesINTEL {}
+unsafe impl Sync for PhysicalDeviceInfoPropertiesINTEL {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceInheritedViewportScissorFeaturesNV.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -20085,6 +20235,52 @@ impl Default for PhysicalDeviceMaintenance11FeaturesKHR {
 
 unsafe impl Send for PhysicalDeviceMaintenance11FeaturesKHR {}
 unsafe impl Sync for PhysicalDeviceMaintenance11FeaturesKHR {}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceMaintenance12FeaturesKHR.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceMaintenance12FeaturesKHR {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub maintenance12: Bool32,
+}
+
+impl Default for PhysicalDeviceMaintenance12FeaturesKHR {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR,
+            next: ptr::null_mut(),
+            maintenance12: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceMaintenance12FeaturesKHR {}
+unsafe impl Sync for PhysicalDeviceMaintenance12FeaturesKHR {}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceMaintenance12PropertiesKHR.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceMaintenance12PropertiesKHR {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub max_input_attachment_index: u32,
+}
+
+impl Default for PhysicalDeviceMaintenance12PropertiesKHR {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR,
+            next: ptr::null_mut(),
+            max_input_attachment_index: u32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceMaintenance12PropertiesKHR {}
+unsafe impl Sync for PhysicalDeviceMaintenance12PropertiesKHR {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceMaintenance3Properties.html>
 #[repr(C)]
@@ -20798,6 +20994,29 @@ impl Default for PhysicalDeviceMultiDrawPropertiesEXT {
 
 unsafe impl Send for PhysicalDeviceMultiDrawPropertiesEXT {}
 unsafe impl Sync for PhysicalDeviceMultiDrawPropertiesEXT {}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub multi_level_acceleration_structure: Bool32,
+}
+
+impl Default for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX,
+            next: ptr::null_mut(),
+            multi_level_acceleration_structure: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {}
+unsafe impl Sync for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT.html>
 #[repr(C)]
@@ -21747,80 +21966,6 @@ impl Default for PhysicalDevicePointClippingProperties {
 
 unsafe impl Send for PhysicalDevicePointClippingProperties {}
 unsafe impl Sync for PhysicalDevicePointClippingProperties {}
-
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDevicePortabilitySubsetFeaturesKHR.html>
-#[repr(C)]
-#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
-pub struct PhysicalDevicePortabilitySubsetFeaturesKHR {
-    pub s_type: StructureType,
-    pub next: *mut c_void,
-    pub constant_alpha_color_blend_factors: Bool32,
-    pub events: Bool32,
-    pub image_view_format_reinterpretation: Bool32,
-    pub image_view_format_swizzle: Bool32,
-    pub image_view_2d_on_3d_image: Bool32,
-    pub multisample_array_image: Bool32,
-    pub mutable_comparison_samplers: Bool32,
-    pub point_polygons: Bool32,
-    pub sampler_mip_lod_bias: Bool32,
-    pub separate_stencil_mask_ref: Bool32,
-    pub shader_sample_rate_interpolation_functions: Bool32,
-    pub tessellation_isolines: Bool32,
-    pub tessellation_point_mode: Bool32,
-    pub triangle_fans: Bool32,
-    pub vertex_attribute_access_beyond_stride: Bool32,
-}
-
-impl Default for PhysicalDevicePortabilitySubsetFeaturesKHR {
-    #[inline]
-    fn default() -> Self {
-        Self {
-            s_type: StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR,
-            next: ptr::null_mut(),
-            constant_alpha_color_blend_factors: Bool32::default(),
-            events: Bool32::default(),
-            image_view_format_reinterpretation: Bool32::default(),
-            image_view_format_swizzle: Bool32::default(),
-            image_view_2d_on_3d_image: Bool32::default(),
-            multisample_array_image: Bool32::default(),
-            mutable_comparison_samplers: Bool32::default(),
-            point_polygons: Bool32::default(),
-            sampler_mip_lod_bias: Bool32::default(),
-            separate_stencil_mask_ref: Bool32::default(),
-            shader_sample_rate_interpolation_functions: Bool32::default(),
-            tessellation_isolines: Bool32::default(),
-            tessellation_point_mode: Bool32::default(),
-            triangle_fans: Bool32::default(),
-            vertex_attribute_access_beyond_stride: Bool32::default(),
-        }
-    }
-}
-
-unsafe impl Send for PhysicalDevicePortabilitySubsetFeaturesKHR {}
-unsafe impl Sync for PhysicalDevicePortabilitySubsetFeaturesKHR {}
-
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDevicePortabilitySubsetPropertiesKHR.html>
-#[repr(C)]
-#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
-pub struct PhysicalDevicePortabilitySubsetPropertiesKHR {
-    pub s_type: StructureType,
-    pub next: *mut c_void,
-    pub min_vertex_input_binding_stride_alignment: u32,
-}
-
-impl Default for PhysicalDevicePortabilitySubsetPropertiesKHR {
-    #[inline]
-    fn default() -> Self {
-        Self {
-            s_type: StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR,
-            next: ptr::null_mut(),
-            min_vertex_input_binding_stride_alignment: u32::default(),
-        }
-    }
-}
-
-unsafe impl Send for PhysicalDevicePortabilitySubsetPropertiesKHR {}
-unsafe impl Sync for PhysicalDevicePortabilitySubsetPropertiesKHR {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDevicePresentBarrierFeaturesNV.html>
 #[repr(C)]
@@ -23671,6 +23816,30 @@ impl Default for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {
 
 unsafe impl Send for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {}
 unsafe impl Sync for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub shader_early_and_late_fragment_tests: Bool32,
+}
+
+impl Default for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type:
+                StructureType::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT,
+            next: ptr::null_mut(),
+            shader_early_and_late_fragment_tests: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {}
+unsafe impl Sync for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderEnqueueFeaturesAMDX.html>
 #[repr(C)]
@@ -25575,6 +25744,29 @@ impl Default for PhysicalDeviceVariablePointersFeatures {
 unsafe impl Send for PhysicalDeviceVariablePointersFeatures {}
 unsafe impl Sync for PhysicalDeviceVariablePointersFeatures {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub vertex_address_binding_unrestricted: Bool32,
+}
+
+impl Default for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT,
+            next: ptr::null_mut(),
+            vertex_address_binding_unrestricted: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {}
+unsafe impl Sync for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAttributeDivisorFeatures.html>
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -26635,6 +26827,29 @@ impl Default for PhysicalDeviceYcbcrImageArraysFeaturesEXT {
 
 unsafe impl Send for PhysicalDeviceYcbcrImageArraysFeaturesEXT {}
 unsafe impl Sync for PhysicalDeviceYcbcrImageArraysFeaturesEXT {}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub ycbcr_image_mipmaps: Bool32,
+}
+
+impl Default for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV,
+            next: ptr::null_mut(),
+            ycbcr_image_mipmaps: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {}
+unsafe impl Sync for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {}
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT.html>
 #[repr(C)]
@@ -32406,6 +32621,29 @@ impl Default for SurfaceCapabilitiesFullScreenExclusiveEXT {
 unsafe impl Send for SurfaceCapabilitiesFullScreenExclusiveEXT {}
 unsafe impl Sync for SurfaceCapabilitiesFullScreenExclusiveEXT {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub hdr_smpte_st209450_supported: Bool32,
+}
+
+impl Default for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE,
+            next: ptr::null_mut(),
+            hdr_smpte_st209450_supported: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {}
+unsafe impl Sync for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkSurfaceCapabilitiesKHR.html>
 #[repr(C)]
 #[derive(Copy, Clone, Default, Debug, Eq, Hash, PartialEq)]
@@ -37274,6 +37512,33 @@ impl Default for XlibSurfaceCreateInfoKHR {
 unsafe impl Send for XlibSurfaceCreateInfoKHR {}
 unsafe impl Sync for XlibSurfaceCreateInfoKHR {}
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkYcbcrImageMipmapsImageFormatPropertiesNV.html>
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
+pub struct YcbcrImageMipmapsImageFormatPropertiesNV {
+    pub s_type: StructureType,
+    pub next: *mut c_void,
+    pub multi_level_views: Bool32,
+    pub multi_level_ycbcr_conversion: Bool32,
+    pub precise_level_dimensions: Bool32,
+}
+
+impl Default for YcbcrImageMipmapsImageFormatPropertiesNV {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: StructureType::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV,
+            next: ptr::null_mut(),
+            multi_level_views: Bool32::default(),
+            multi_level_ycbcr_conversion: Bool32::default(),
+            precise_level_dimensions: Bool32::default(),
+        }
+    }
+}
+
+unsafe impl Send for YcbcrImageMipmapsImageFormatPropertiesNV {}
+unsafe impl Sync for YcbcrImageMipmapsImageFormatPropertiesNV {}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkAabbPositionsNV.html>
 pub type AabbPositionsNV = AabbPositionsKHR;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkAccelerationStructureInstanceNV.html>
@@ -37328,6 +37593,10 @@ pub type CommandBufferInheritanceRenderingInfoKHR = CommandBufferInheritanceRend
 pub type CommandBufferSubmitInfoKHR = CommandBufferSubmitInfo;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkConformanceVersionKHR.html>
 pub type ConformanceVersionKHR = ConformanceVersion;
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkConvertCooperativeVectorMatrixInfoNV.html>
+pub type ConvertCooperativeVectorMatrixInfoNV = ConvertCooperativeVectorMatrixInfoEXT;
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorPropertiesNV.html>
+pub type CooperativeVectorPropertiesNV = CooperativeVectorPropertiesEXT;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCopyBufferInfo2KHR.html>
 pub type CopyBufferInfo2KHR = CopyBufferInfo2;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCopyBufferToImageInfo2KHR.html>
@@ -37493,6 +37762,8 @@ pub type PhysicalDeviceBufferDeviceAddressFeaturesKHR = PhysicalDeviceBufferDevi
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceComputeShaderDerivativesFeaturesNV.html>
 pub type PhysicalDeviceComputeShaderDerivativesFeaturesNV =
     PhysicalDeviceComputeShaderDerivativesFeaturesKHR;
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCooperativeVectorPropertiesNV.html>
+pub type PhysicalDeviceCooperativeVectorPropertiesNV = PhysicalDeviceCooperativeVectorPropertiesEXT;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkPhysicalDeviceCopyMemoryIndirectPropertiesNV.html>
 pub type PhysicalDeviceCopyMemoryIndirectPropertiesNV =
     PhysicalDeviceCopyMemoryIndirectPropertiesKHR;

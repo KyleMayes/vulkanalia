@@ -1683,6 +1683,81 @@ pub trait ExtCooperativeMatrixMaintenance1ExtensionInstanceCommands: InstanceV1_
 
 impl<C: InstanceV1_0 + ?Sized> ExtCooperativeMatrixMaintenance1ExtensionInstanceCommands for C {}
 
+/// The device-level commands added by [`EXT_COOPERATIVE_VECTOR_EXTENSION`].
+pub trait ExtCooperativeVectorExtensionDeviceCommands: DeviceV1_0 {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixEXT.html>
+    #[inline]
+    unsafe fn cmd_convert_cooperative_vector_matrix_ext(
+        &self,
+        command_buffer: CommandBuffer,
+        infos: &[impl Cast<Target = ConvertCooperativeVectorMatrixInfoEXT>],
+    ) {
+        let __result = (self.commands().cmd_convert_cooperative_vector_matrix_ext)(
+            command_buffer,
+            infos.len() as u32,
+            infos.as_ptr().cast(),
+        );
+    }
+
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixEXT.html>
+    #[inline]
+    unsafe fn convert_cooperative_vector_matrix_ext(
+        &self,
+        info: &ConvertCooperativeVectorMatrixInfoEXT,
+    ) -> crate::VkResult<()> {
+        let __result = (self.commands().convert_cooperative_vector_matrix_ext)(self.handle(), info);
+
+        if __result == Result::SUCCESS {
+            Ok(())
+        } else {
+            Err(__result.into())
+        }
+    }
+}
+
+impl<C: DeviceV1_0 + ?Sized> ExtCooperativeVectorExtensionDeviceCommands for C {}
+
+/// The instance-level commands added by [`EXT_COOPERATIVE_VECTOR_EXTENSION`].
+pub trait ExtCooperativeVectorExtensionInstanceCommands: InstanceV1_0 {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html>
+    #[inline]
+    unsafe fn get_physical_device_cooperative_vector_properties_ext(
+        &self,
+        physical_device: PhysicalDevice,
+    ) -> crate::VkResult<Vec<CooperativeVectorPropertiesEXT>> {
+        let mut property_count = 0;
+
+        (self
+            .commands()
+            .get_physical_device_cooperative_vector_properties_ext)(
+            physical_device,
+            &mut property_count,
+            ptr::null_mut(),
+        );
+
+        let mut properties = Vec::with_capacity(property_count as usize);
+
+        let __result = (self
+            .commands()
+            .get_physical_device_cooperative_vector_properties_ext)(
+            physical_device,
+            &mut property_count,
+            properties.as_mut_ptr(),
+        );
+
+        debug_assert!(properties.capacity() >= property_count as usize);
+        properties.set_len(property_count as usize);
+
+        if __result == Result::SUCCESS {
+            Ok(properties)
+        } else {
+            Err(__result.into())
+        }
+    }
+}
+
+impl<C: InstanceV1_0 + ?Sized> ExtCooperativeVectorExtensionInstanceCommands for C {}
+
 /// The device-level commands added by [`EXT_CUSTOM_RESOLVE_EXTENSION`].
 pub trait ExtCustomResolveExtensionDeviceCommands: DeviceV1_0 {
     /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdBeginCustomResolveEXT.html>
@@ -11298,7 +11373,7 @@ pub trait NvCooperativeVectorExtensionDeviceCommands: DeviceV1_0 {
     unsafe fn cmd_convert_cooperative_vector_matrix_nv(
         &self,
         command_buffer: CommandBuffer,
-        infos: &[impl Cast<Target = ConvertCooperativeVectorMatrixInfoNV>],
+        infos: &[impl Cast<Target = ConvertCooperativeVectorMatrixInfoEXT>],
     ) {
         let __result = (self.commands().cmd_convert_cooperative_vector_matrix_nv)(
             command_buffer,
@@ -11311,7 +11386,7 @@ pub trait NvCooperativeVectorExtensionDeviceCommands: DeviceV1_0 {
     #[inline]
     unsafe fn convert_cooperative_vector_matrix_nv(
         &self,
-        info: &ConvertCooperativeVectorMatrixInfoNV,
+        info: &ConvertCooperativeVectorMatrixInfoEXT,
     ) -> crate::VkResult<()> {
         let __result = (self.commands().convert_cooperative_vector_matrix_nv)(self.handle(), info);
 
@@ -11332,7 +11407,7 @@ pub trait NvCooperativeVectorExtensionInstanceCommands: InstanceV1_0 {
     unsafe fn get_physical_device_cooperative_vector_properties_nv(
         &self,
         physical_device: PhysicalDevice,
-    ) -> crate::VkResult<Vec<CooperativeVectorPropertiesNV>> {
+    ) -> crate::VkResult<Vec<CooperativeVectorPropertiesEXT>> {
         let mut property_count = 0;
 
         (self
@@ -12322,6 +12397,69 @@ pub trait NvFragmentShadingRateEnumsExtensionDeviceCommands: DeviceV1_0 {
 }
 
 impl<C: DeviceV1_0 + ?Sized> NvFragmentShadingRateEnumsExtensionDeviceCommands for C {}
+
+/// The device-level commands added by [`NV_INTERNAL_HANDLE_EXTENSION`].
+pub trait NvInternalHandleExtensionDeviceCommands: DeviceV1_0 {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetCommandBufferInternalHandleNV.html>
+    #[inline]
+    unsafe fn get_command_buffer_internal_handle_nv(
+        &self,
+        command_buffer: CommandBuffer,
+    ) -> VkInternalHandleNV {
+        let mut handle = MaybeUninit::<VkInternalHandleNV>::uninit();
+
+        let __result = (self.commands().get_command_buffer_internal_handle_nv)(
+            command_buffer,
+            handle.as_mut_ptr(),
+        );
+
+        handle.assume_init()
+    }
+
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetDeviceInternalHandleNV.html>
+    #[inline]
+    unsafe fn get_device_internal_handle_nv(&self) -> VkInternalHandleNV {
+        let mut handle = MaybeUninit::<VkInternalHandleNV>::uninit();
+
+        let __result =
+            (self.commands().get_device_internal_handle_nv)(self.handle(), handle.as_mut_ptr());
+
+        handle.assume_init()
+    }
+
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetQueueInternalHandleNV.html>
+    #[inline]
+    unsafe fn get_queue_internal_handle_nv(&self, queue: Queue) -> VkInternalHandleNV {
+        let mut handle = MaybeUninit::<VkInternalHandleNV>::uninit();
+
+        let __result = (self.commands().get_queue_internal_handle_nv)(queue, handle.as_mut_ptr());
+
+        handle.assume_init()
+    }
+}
+
+impl<C: DeviceV1_0 + ?Sized> NvInternalHandleExtensionDeviceCommands for C {}
+
+/// The instance-level commands added by [`NV_INTERNAL_HANDLE_EXTENSION`].
+pub trait NvInternalHandleExtensionInstanceCommands: InstanceV1_0 {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceInternalHandleNV.html>
+    #[inline]
+    unsafe fn get_physical_device_internal_handle_nv(
+        &self,
+        physical_device: PhysicalDevice,
+    ) -> VkInternalHandleNV {
+        let mut handle = MaybeUninit::<VkInternalHandleNV>::uninit();
+
+        let __result = (self.commands().get_physical_device_internal_handle_nv)(
+            physical_device,
+            handle.as_mut_ptr(),
+        );
+
+        handle.assume_init()
+    }
+}
+
+impl<C: InstanceV1_0 + ?Sized> NvInternalHandleExtensionInstanceCommands for C {}
 
 /// The device-level commands added by [`NV_LOW_LATENCY_EXTENSION`].
 pub trait NvLowLatencyExtensionDeviceCommands: DeviceV1_0 {

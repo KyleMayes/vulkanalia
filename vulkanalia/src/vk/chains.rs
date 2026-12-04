@@ -1699,8 +1699,8 @@ unsafe impl InputChainStruct for ConditionalRenderingBeginInfoEXT {
     }
 }
 
-unsafe impl InputChainStruct for ConvertCooperativeVectorMatrixInfoNV {
-    const TYPE: StructureType = StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+unsafe impl InputChainStruct for ConvertCooperativeVectorMatrixInfoEXT {
+    const TYPE: StructureType = StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 
     #[inline]
     fn s_type(&self) -> StructureType {
@@ -1797,8 +1797,8 @@ unsafe impl OutputChainStruct for CooperativeMatrixPropertiesNV {
     }
 }
 
-unsafe impl InputChainStruct for CooperativeVectorPropertiesNV {
-    const TYPE: StructureType = StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV;
+unsafe impl InputChainStruct for CooperativeVectorPropertiesEXT {
+    const TYPE: StructureType = StructureType::COOPERATIVE_VECTOR_PROPERTIES_EXT;
 
     #[inline]
     fn s_type(&self) -> StructureType {
@@ -1811,7 +1811,7 @@ unsafe impl InputChainStruct for CooperativeVectorPropertiesNV {
     }
 }
 
-unsafe impl OutputChainStruct for CooperativeVectorPropertiesNV {
+unsafe impl OutputChainStruct for CooperativeVectorPropertiesEXT {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -5181,6 +5181,20 @@ unsafe impl InputChainStruct for HdrMetadataEXT {
     }
 }
 
+unsafe impl InputChainStruct for HdrSmpteSt209450GOOGLE {
+    const TYPE: StructureType = StructureType::HDR_SMPTE_ST_209450_GOOGLE;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for HdrVividDynamicMetadataHUAWEI {
     const TYPE: StructureType = StructureType::HDR_VIVID_DYNAMIC_METADATA_HUAWEI;
 
@@ -8442,6 +8456,28 @@ unsafe impl InputChainStruct for PhysicalDeviceCooperativeMatrixInfo2EXT {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    const TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT {
     const TYPE: StructureType =
         StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT;
@@ -8506,6 +8542,27 @@ unsafe impl OutputChainStruct for PhysicalDeviceCooperativeMatrixPropertiesNV {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceCooperativeVectorFeaturesEXT {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceCooperativeVectorFeaturesEXT {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceCooperativeVectorFeaturesNV {
     const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
 
@@ -8527,8 +8584,8 @@ unsafe impl OutputChainStruct for PhysicalDeviceCooperativeVectorFeaturesNV {
     }
 }
 
-unsafe impl InputChainStruct for PhysicalDeviceCooperativeVectorPropertiesNV {
-    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+unsafe impl InputChainStruct for PhysicalDeviceCooperativeVectorPropertiesEXT {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
 
     #[inline]
     fn s_type(&self) -> StructureType {
@@ -8541,7 +8598,7 @@ unsafe impl InputChainStruct for PhysicalDeviceCooperativeVectorPropertiesNV {
     }
 }
 
-unsafe impl OutputChainStruct for PhysicalDeviceCooperativeVectorPropertiesNV {
+unsafe impl OutputChainStruct for PhysicalDeviceCooperativeVectorPropertiesEXT {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -10083,6 +10140,28 @@ unsafe impl OutputChainStruct for PhysicalDeviceExternalSciSyncFeaturesNV {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    const TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceExternalSemaphoreInfo {
     const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
 
@@ -10753,6 +10832,27 @@ unsafe impl OutputChainStruct for PhysicalDeviceGroupProperties {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceHdrVividFeaturesHUAWEI {
     const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI;
 
@@ -11247,6 +11347,27 @@ unsafe impl OutputChainStruct for PhysicalDeviceIndexTypeUint8Features {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceInfoPropertiesINTEL {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceInfoPropertiesINTEL {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceInheritedViewportScissorFeaturesNV {
     const TYPE: StructureType =
         StructureType::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV;
@@ -11623,6 +11744,48 @@ unsafe impl InputChainStruct for PhysicalDeviceMaintenance11FeaturesKHR {
 }
 
 unsafe impl OutputChainStruct for PhysicalDeviceMaintenance11FeaturesKHR {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for PhysicalDeviceMaintenance12FeaturesKHR {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceMaintenance12FeaturesKHR {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for PhysicalDeviceMaintenance12PropertiesKHR {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceMaintenance12PropertiesKHR {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -12148,6 +12311,28 @@ unsafe impl InputChainStruct for PhysicalDeviceMultiDrawPropertiesEXT {
 }
 
 unsafe impl OutputChainStruct for PhysicalDeviceMultiDrawPropertiesEXT {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+    const TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -12961,48 +13146,6 @@ unsafe impl InputChainStruct for PhysicalDevicePointClippingProperties {
 }
 
 unsafe impl OutputChainStruct for PhysicalDevicePointClippingProperties {
-    #[inline]
-    fn next_mut(&self) -> *mut c_void {
-        self.next
-    }
-}
-
-unsafe impl InputChainStruct for PhysicalDevicePortabilitySubsetFeaturesKHR {
-    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-
-    #[inline]
-    fn s_type(&self) -> StructureType {
-        self.s_type
-    }
-
-    #[inline]
-    fn next(&self) -> *const c_void {
-        self.next
-    }
-}
-
-unsafe impl OutputChainStruct for PhysicalDevicePortabilitySubsetFeaturesKHR {
-    #[inline]
-    fn next_mut(&self) -> *mut c_void {
-        self.next
-    }
-}
-
-unsafe impl InputChainStruct for PhysicalDevicePortabilitySubsetPropertiesKHR {
-    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-
-    #[inline]
-    fn s_type(&self) -> StructureType {
-        self.s_type
-    }
-
-    #[inline]
-    fn next(&self) -> *const c_void {
-        self.next
-    }
-}
-
-unsafe impl OutputChainStruct for PhysicalDevicePortabilitySubsetPropertiesKHR {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -14527,6 +14670,28 @@ unsafe impl InputChainStruct for PhysicalDeviceShaderEarlyAndLateFragmentTestsFe
 }
 
 unsafe impl OutputChainStruct for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    const TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -16072,6 +16237,28 @@ unsafe impl OutputChainStruct for PhysicalDeviceVariablePointersFeatures {
     }
 }
 
+unsafe impl InputChainStruct for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    const TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for PhysicalDeviceVertexAttributeDivisorFeatures {
     const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES;
 
@@ -16648,6 +16835,27 @@ unsafe impl InputChainStruct for PhysicalDeviceYcbcrImageArraysFeaturesEXT {
 }
 
 unsafe impl OutputChainStruct for PhysicalDeviceYcbcrImageArraysFeaturesEXT {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    const TYPE: StructureType = StructureType::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
     #[inline]
     fn next_mut(&self) -> *mut c_void {
         self.next
@@ -19693,6 +19901,27 @@ unsafe impl OutputChainStruct for SurfaceCapabilitiesFullScreenExclusiveEXT {
     }
 }
 
+unsafe impl InputChainStruct for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    const TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
+        self.next
+    }
+}
+
 unsafe impl InputChainStruct for SurfaceCapabilitiesPresentBarrierNV {
     const TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV;
 
@@ -22424,6 +22653,27 @@ unsafe impl InputChainStruct for XlibSurfaceCreateInfoKHR {
 
     #[inline]
     fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl InputChainStruct for YcbcrImageMipmapsImageFormatPropertiesNV {
+    const TYPE: StructureType = StructureType::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV;
+
+    #[inline]
+    fn s_type(&self) -> StructureType {
+        self.s_type
+    }
+
+    #[inline]
+    fn next(&self) -> *const c_void {
+        self.next
+    }
+}
+
+unsafe impl OutputChainStruct for YcbcrImageMipmapsImageFormatPropertiesNV {
+    #[inline]
+    fn next_mut(&self) -> *mut c_void {
         self.next
     }
 }

@@ -81,6 +81,30 @@ pub const AMDX_DENSE_GEOMETRY_FORMAT_EXTENSION: Extension = Extension {
     promoted_to: None,
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_AMDX_multi_level_acceleration_structure.html>
+///
+/// ## WARNING
+///
+/// This is a
+/// [provisional extension](https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/provisional-headers.html).
+/// Provisional extensions are not guaranteed to be backwards compatible and are
+/// not intended to be used in production applications.
+#[cfg(feature = "provisional")]
+#[allow(deprecated)]
+pub const AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_AMDX_multi_level_acceleration_structure"),
+    number: 649,
+    type_: "device",
+    author: "AMD",
+    contact: "Stu Smith @stu-s",
+    platform: Some("provisional"),
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_AMDX_shader_enqueue.html>
 ///
 /// ## WARNING
@@ -516,6 +540,22 @@ pub const ANDROID_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION: Extension =
     author: "ANDROID",
     contact: "Jesse Hall @critsec",
     platform: Some("android"),
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_ARM_cooperative_matrix_layouts.html>
+#[allow(deprecated)]
+pub const ARM_COOPERATIVE_MATRIX_LAYOUTS_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_ARM_cooperative_matrix_layouts"),
+    number: 671,
+    type_: "device",
+    author: "ARM",
+    contact: "Kevin Petit @kevinpetit",
+    platform: None,
     required_extensions: None,
     required_version: None,
     deprecated_by: None,
@@ -993,6 +1033,22 @@ pub const EXT_CONSERVATIVE_RASTERIZATION_EXTENSION: Extension = Extension {
 pub const EXT_COOPERATIVE_MATRIX_MAINTENANCE1_EXTENSION: Extension = Extension {
     name: ExtensionName::from_bytes(b"VK_EXT_cooperative_matrix_maintenance1"),
     number: 660,
+    type_: "device",
+    author: "EXT",
+    contact: "Jeff Bolz @jeffbolznv",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_cooperative_vector.html>
+#[allow(deprecated)]
+pub const EXT_COOPERATIVE_VECTOR_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_EXT_cooperative_vector"),
+    number: 700,
     type_: "device",
     author: "EXT",
     contact: "Jeff Bolz @jeffbolznv",
@@ -1495,6 +1551,22 @@ pub const EXT_EXTERNAL_MEMORY_METAL_EXTENSION: Extension = Extension {
     author: "EXT",
     contact: "Aitor Camacho Larrondo @aitor-lunarg",
     platform: Some("metal"),
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_external_semaphore_drm_syncobj.html>
+#[allow(deprecated)]
+pub const EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_EXT_external_semaphore_drm_syncobj"),
+    number: 678,
+    type_: "device",
+    author: "EXT",
+    contact: "Julian Orth @mahkoh",
+    platform: None,
     required_extensions: None,
     required_version: None,
     deprecated_by: None,
@@ -2670,6 +2742,22 @@ pub const EXT_SHADER_DEMOTE_TO_HELPER_INVOCATION_EXTENSION: Extension = Extensio
     promoted_to: Some("VK_VERSION_1_3"),
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_shader_early_and_late_fragment_tests.html>
+#[allow(deprecated)]
+pub const EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_EXT_shader_early_and_late_fragment_tests"),
+    number: 706,
+    type_: "device",
+    author: "EXT",
+    contact: "Pranjal Dubey @prdubey-nv",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_shader_float8.html>
 #[allow(deprecated)]
 pub const EXT_SHADER_FLOAT8_EXTENSION: Extension = Extension {
@@ -3122,6 +3210,22 @@ pub const EXT_VALIDATION_FLAGS_EXTENSION: Extension = Extension {
     promoted_to: None,
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_vertex_address_binding_unrestricted.html>
+#[allow(deprecated)]
+pub const EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_EXT_vertex_address_binding_unrestricted"),
+    number: 680,
+    type_: "device",
+    author: "EXT",
+    contact: "Mike Blumenkrantz @zmike",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_EXT_vertex_attribute_divisor.html>
 #[allow(deprecated)]
 pub const EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION: Extension = Extension {
@@ -3346,6 +3450,22 @@ pub const GOOGLE_DISPLAY_TIMING_EXTENSION: Extension = Extension {
     promoted_to: None,
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_GOOGLE_hdr_smpte_st_209450_metadata.html>
+#[allow(deprecated)]
+pub const GOOGLE_HDR_SMPTE_ST_209450_METADATA_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_GOOGLE_hdr_smpte_st_209450_metadata"),
+    number: 719,
+    type_: "device",
+    author: "GOOGLE",
+    contact: "Christopher Cameron @ccameron",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_GOOGLE_hlsl_functionality1.html>
 #[allow(deprecated)]
 pub const GOOGLE_HLSL_FUNCTIONALITY1_EXTENSION: Extension = Extension {
@@ -3515,6 +3635,22 @@ pub const IMG_RELAXED_LINE_RASTERIZATION_EXTENSION: Extension = Extension {
     type_: "device",
     author: "IMG",
     contact: "James Fitzpatrick @jamesfitzpatrick",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_INTEL_device_info.html>
+#[allow(deprecated)]
+pub const INTEL_DEVICE_INFO_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_INTEL_device_info"),
+    number: 709,
+    type_: "device",
+    author: "INTEL",
+    contact: "Jakub Szymczyk @jakubszy",
     platform: None,
     required_extensions: None,
     required_version: None,
@@ -4483,6 +4619,22 @@ pub const KHR_MAINTENANCE11_EXTENSION: Extension = Extension {
     promoted_to: None,
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_KHR_maintenance12.html>
+#[allow(deprecated)]
+pub const KHR_MAINTENANCE12_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_KHR_maintenance12"),
+    number: 681,
+    type_: "device",
+    author: "KHR",
+    contact: "Mike Blumenkrantz @zmike",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_KHR_maintenance2.html>
 #[allow(deprecated)]
 pub const KHR_MAINTENANCE2_EXTENSION: Extension = Extension {
@@ -4764,30 +4916,6 @@ pub const KHR_PORTABILITY_ENUMERATION_EXTENSION: Extension = Extension {
     author: "KHR",
     contact: "Charles Giessen @charles-lunarg",
     platform: None,
-    required_extensions: None,
-    required_version: None,
-    deprecated_by: None,
-    obsoleted_by: None,
-    promoted_to: None,
-};
-
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_KHR_portability_subset.html>
-///
-/// ## WARNING
-///
-/// This is a
-/// [provisional extension](https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/provisional-headers.html).
-/// Provisional extensions are not guaranteed to be backwards compatible and are
-/// not intended to be used in production applications.
-#[cfg(feature = "provisional")]
-#[allow(deprecated)]
-pub const KHR_PORTABILITY_SUBSET_EXTENSION: Extension = Extension {
-    name: ExtensionName::from_bytes(b"VK_KHR_portability_subset"),
-    number: 164,
-    type_: "device",
-    author: "KHR",
-    contact: "Bill Hollings @billhollings",
-    platform: Some("provisional"),
     required_extensions: None,
     required_version: None,
     deprecated_by: None,
@@ -6282,7 +6410,7 @@ pub const NV_COOPERATIVE_VECTOR_EXTENSION: Extension = Extension {
     required_version: None,
     deprecated_by: None,
     obsoleted_by: None,
-    promoted_to: None,
+    promoted_to: Some("VK_EXT_cooperative_vector"),
 };
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_NV_copy_memory_indirect.html>
@@ -6788,6 +6916,22 @@ pub const NV_INHERITED_VIEWPORT_SCISSOR_EXTENSION: Extension = Extension {
     promoted_to: None,
 };
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_NV_internal_handle.html>
+#[allow(deprecated)]
+pub const NV_INTERNAL_HANDLE_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_NV_internal_handle"),
+    number: 668,
+    type_: "device",
+    author: "NV",
+    contact: "Chris Lentini @clentini",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
+};
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_NV_linear_color_attachment.html>
 #[allow(deprecated)]
 pub const NV_LINEAR_COLOR_ATTACHMENT_EXTENSION: Extension = Extension {
@@ -7269,6 +7413,22 @@ pub const NV_WIN32_KEYED_MUTEX_EXTENSION: Extension = Extension {
     deprecated_by: None,
     obsoleted_by: None,
     promoted_to: Some("VK_KHR_win32_keyed_mutex"),
+};
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_NV_ycbcr_image_mipmaps.html>
+#[allow(deprecated)]
+pub const NV_YCBCR_IMAGE_MIPMAPS_EXTENSION: Extension = Extension {
+    name: ExtensionName::from_bytes(b"VK_NV_ycbcr_image_mipmaps"),
+    number: 715,
+    type_: "device",
+    author: "NV",
+    contact: "Tony Zlatinski @tzlatinski",
+    platform: None,
+    required_extensions: None,
+    required_version: None,
+    deprecated_by: None,
+    obsoleted_by: None,
+    promoted_to: None,
 };
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VK_OHOS_external_memory.html>
