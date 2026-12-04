@@ -588,12 +588,15 @@ pub type PFN_vkCmdControlVideoCodingKHR = unsafe extern "system" fn(
     _coding_control_info: *const VideoCodingControlInfoKHR,
 );
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixNV.html>
-pub type PFN_vkCmdConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixEXT.html>
+pub type PFN_vkCmdConvertCooperativeVectorMatrixEXT = unsafe extern "system" fn(
     _command_buffer: CommandBuffer,
     _info_count: u32,
-    _infos: *const ConvertCooperativeVectorMatrixInfoNV,
+    _infos: *const ConvertCooperativeVectorMatrixInfoEXT,
 );
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixNV.html>
+pub type PFN_vkCmdConvertCooperativeVectorMatrixNV = PFN_vkCmdConvertCooperativeVectorMatrixEXT;
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCmdCopyAccelerationStructureKHR.html>
 pub type PFN_vkCmdCopyAccelerationStructureKHR = unsafe extern "system" fn(
@@ -2211,11 +2214,14 @@ pub type PFN_vkCmdWriteTimestamp2KHR = PFN_vkCmdWriteTimestamp2;
 pub type PFN_vkCompileDeferredNV =
     unsafe extern "system" fn(_device: Device, _pipeline: Pipeline, _shader: u32) -> Result;
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixNV.html>
-pub type PFN_vkConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixEXT.html>
+pub type PFN_vkConvertCooperativeVectorMatrixEXT = unsafe extern "system" fn(
     _device: Device,
-    _info: *const ConvertCooperativeVectorMatrixInfoNV,
+    _info: *const ConvertCooperativeVectorMatrixInfoEXT,
 ) -> Result;
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixNV.html>
+pub type PFN_vkConvertCooperativeVectorMatrixNV = PFN_vkConvertCooperativeVectorMatrixEXT;
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkCopyAccelerationStructureKHR.html>
 pub type PFN_vkCopyAccelerationStructureKHR = unsafe extern "system" fn(
@@ -3564,6 +3570,10 @@ pub type PFN_vkGetClusterAccelerationStructureBuildSizesNV = unsafe extern "syst
     _size_info: *mut AccelerationStructureBuildSizesInfoKHR,
 );
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetCommandBufferInternalHandleNV.html>
+pub type PFN_vkGetCommandBufferInternalHandleNV =
+    unsafe extern "system" fn(_command_buffer: CommandBuffer, _handle: *mut VkInternalHandleNV);
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetCudaModuleCacheNV.html>
 pub type PFN_vkGetCudaModuleCacheNV = unsafe extern "system" fn(
     _device: Device,
@@ -3762,6 +3772,10 @@ pub type PFN_vkGetDeviceImageSubresourceLayout = unsafe extern "system" fn(
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetDeviceImageSubresourceLayoutKHR.html>
 pub type PFN_vkGetDeviceImageSubresourceLayoutKHR = PFN_vkGetDeviceImageSubresourceLayout;
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetDeviceInternalHandleNV.html>
+pub type PFN_vkGetDeviceInternalHandleNV =
+    unsafe extern "system" fn(_device: Device, _handle: *mut VkInternalHandleNV);
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetDeviceMemoryCommitment.html>
 pub type PFN_vkGetDeviceMemoryCommitment = unsafe extern "system" fn(
@@ -4286,13 +4300,17 @@ pub type PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = unsafe extern "s
 )
     -> Result;
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html>
+pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT =
+    unsafe extern "system" fn(
+        _physical_device: PhysicalDevice,
+        _property_count: *mut u32,
+        _properties: *mut CooperativeVectorPropertiesEXT,
+    ) -> Result;
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html>
-pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = unsafe extern "system" fn(
-    _physical_device: PhysicalDevice,
-    _property_count: *mut u32,
-    _properties: *mut CooperativeVectorPropertiesNV,
-)
-    -> Result;
+pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV =
+    PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceDescriptorSizeEXT.html>
 pub type PFN_vkGetPhysicalDeviceDescriptorSizeEXT = unsafe extern "system" fn(
@@ -4458,6 +4476,10 @@ pub type PFN_vkGetPhysicalDeviceImageFormatProperties2 = unsafe extern "system" 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceImageFormatProperties2KHR.html>
 pub type PFN_vkGetPhysicalDeviceImageFormatProperties2KHR =
     PFN_vkGetPhysicalDeviceImageFormatProperties2;
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceInternalHandleNV.html>
+pub type PFN_vkGetPhysicalDeviceInternalHandleNV =
+    unsafe extern "system" fn(_physical_device: PhysicalDevice, _handle: *mut VkInternalHandleNV);
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetPhysicalDeviceMemoryProperties.html>
 pub type PFN_vkGetPhysicalDeviceMemoryProperties = unsafe extern "system" fn(
@@ -4864,6 +4886,10 @@ pub type PFN_vkGetQueueCheckpointDataNV = unsafe extern "system" fn(
     _checkpoint_data_count: *mut u32,
     _checkpoint_data: *mut CheckpointDataNV,
 );
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetQueueInternalHandleNV.html>
+pub type PFN_vkGetQueueInternalHandleNV =
+    unsafe extern "system" fn(_queue: Queue, _handle: *mut VkInternalHandleNV);
 
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/vkGetRandROutputDisplayEXT.html>
 pub type PFN_vkGetRandROutputDisplayEXT = unsafe extern "system" fn(

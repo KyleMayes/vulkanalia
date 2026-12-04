@@ -919,6 +919,7 @@ bitflags! {
         const SYNC_FD = 1 << 4;
         const SCI_SYNC_OBJ_NV = 1 << 5;
         const ZIRCON_EVENT_FUCHSIA = 1 << 7;
+        const DRM_SYNCOBJ_EXT = 1 << 8;
     }
 }
 
@@ -1768,6 +1769,7 @@ bitflags! {
         const PER_LAYER_FRAGMENT_DENSITY_VALVE = 1 << 40;
         const OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR = 1 << 41;
         const _64_BIT_INDEXING_EXT = 1 << 43;
+        const RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX = 1 << 47;
     }
 }
 
@@ -1950,7 +1952,7 @@ bitflags! {
         const INVOCATION_MASK_HUAWEI = 1 << 40;
         const CLUSTER_CULLING_SHADER_HUAWEI = 1 << 41;
         const DATA_GRAPH_ARM = 1 << 42;
-        const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV = 1 << 44;
+        const CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT = 1 << 44;
         const MEMORY_DECOMPRESSION_EXT = 1 << 45;
         const COPY_INDIRECT_KHR = 1 << 46;
     }
