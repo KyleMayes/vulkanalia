@@ -130,6 +130,7 @@ impl ErrorCode {
     pub const FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT: Self = Self(-1000255000);
     pub const INVALID_VIDEO_STD_PARAMETERS_KHR: Self = Self(-1000299000);
     pub const COMPRESSION_EXHAUSTED_EXT: Self = Self(-1000338000);
+    pub const INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV: Self = Self(-1000432000);
     pub const NOT_ENOUGH_SPACE_KHR: Self = Self(-1000483000);
 
     /// Constructs an instance of this enum with the supplied underlying value.
