@@ -111,6 +111,7 @@ pub struct DeviceCommands {
     pub cmd_clear_color_image: PFN_vkCmdClearColorImage,
     pub cmd_clear_depth_stencil_image: PFN_vkCmdClearDepthStencilImage,
     pub cmd_control_video_coding_khr: PFN_vkCmdControlVideoCodingKHR,
+    pub cmd_convert_cooperative_vector_matrix_ext: PFN_vkCmdConvertCooperativeVectorMatrixEXT,
     pub cmd_convert_cooperative_vector_matrix_nv: PFN_vkCmdConvertCooperativeVectorMatrixNV,
     pub cmd_copy_acceleration_structure_khr: PFN_vkCmdCopyAccelerationStructureKHR,
     pub cmd_copy_acceleration_structure_nv: PFN_vkCmdCopyAccelerationStructureNV,
@@ -379,6 +380,7 @@ pub struct DeviceCommands {
     pub cmd_write_timestamp2: PFN_vkCmdWriteTimestamp2,
     pub cmd_write_timestamp2_khr: PFN_vkCmdWriteTimestamp2KHR,
     pub compile_deferred_nv: PFN_vkCompileDeferredNV,
+    pub convert_cooperative_vector_matrix_ext: PFN_vkConvertCooperativeVectorMatrixEXT,
     pub convert_cooperative_vector_matrix_nv: PFN_vkConvertCooperativeVectorMatrixNV,
     pub copy_acceleration_structure_khr: PFN_vkCopyAccelerationStructureKHR,
     pub copy_acceleration_structure_to_memory_khr: PFN_vkCopyAccelerationStructureToMemoryKHR,
@@ -538,6 +540,7 @@ pub struct DeviceCommands {
     pub get_calibrated_timestamps_khr: PFN_vkGetCalibratedTimestampsKHR,
     pub get_cluster_acceleration_structure_build_sizes_nv:
         PFN_vkGetClusterAccelerationStructureBuildSizesNV,
+    pub get_command_buffer_internal_handle_nv: PFN_vkGetCommandBufferInternalHandleNV,
     pub get_cuda_module_cache_nv: PFN_vkGetCudaModuleCacheNV,
     pub get_data_graph_pipeline_available_properties_arm:
         PFN_vkGetDataGraphPipelineAvailablePropertiesARM,
@@ -576,6 +579,7 @@ pub struct DeviceCommands {
         PFN_vkGetDeviceImageSparseMemoryRequirementsKHR,
     pub get_device_image_subresource_layout: PFN_vkGetDeviceImageSubresourceLayout,
     pub get_device_image_subresource_layout_khr: PFN_vkGetDeviceImageSubresourceLayoutKHR,
+    pub get_device_internal_handle_nv: PFN_vkGetDeviceInternalHandleNV,
     pub get_device_memory_commitment: PFN_vkGetDeviceMemoryCommitment,
     pub get_device_memory_opaque_capture_address: PFN_vkGetDeviceMemoryOpaqueCaptureAddress,
     pub get_device_memory_opaque_capture_address_khr: PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR,
@@ -661,6 +665,7 @@ pub struct DeviceCommands {
     pub get_query_pool_results: PFN_vkGetQueryPoolResults,
     pub get_queue_checkpoint_data2_nv: PFN_vkGetQueueCheckpointData2NV,
     pub get_queue_checkpoint_data_nv: PFN_vkGetQueueCheckpointDataNV,
+    pub get_queue_internal_handle_nv: PFN_vkGetQueueInternalHandleNV,
     pub get_ray_tracing_capture_replay_shader_group_handles_khr:
         PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR,
     pub get_ray_tracing_shader_group_handles_khr: PFN_vkGetRayTracingShaderGroupHandlesKHR,
@@ -2008,6 +2013,21 @@ impl DeviceCommands {
                     fallback
                 }
             },
+            cmd_convert_cooperative_vector_matrix_ext: {
+                let value = loader(c"vkCmdConvertCooperativeVectorMatrixEXT".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _command_buffer: CommandBuffer,
+                        _info_count: u32,
+                        _infos: *const ConvertCooperativeVectorMatrixInfoEXT,
+                    ) {
+                        panic!("could not load vkCmdConvertCooperativeVectorMatrixEXT")
+                    }
+                    fallback
+                }
+            },
             cmd_convert_cooperative_vector_matrix_nv: {
                 let value = loader(c"vkCmdConvertCooperativeVectorMatrixNV".as_ptr());
                 if let Some(value) = value {
@@ -2016,7 +2036,7 @@ impl DeviceCommands {
                     unsafe extern "system" fn fallback(
                         _command_buffer: CommandBuffer,
                         _info_count: u32,
-                        _infos: *const ConvertCooperativeVectorMatrixInfoNV,
+                        _infos: *const ConvertCooperativeVectorMatrixInfoEXT,
                     ) {
                         panic!("could not load vkCmdConvertCooperativeVectorMatrixNV")
                     }
@@ -5979,6 +5999,20 @@ impl DeviceCommands {
                     fallback
                 }
             },
+            convert_cooperative_vector_matrix_ext: {
+                let value = loader(c"vkConvertCooperativeVectorMatrixEXT".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _device: Device,
+                        _info: *const ConvertCooperativeVectorMatrixInfoEXT,
+                    ) -> Result {
+                        panic!("could not load vkConvertCooperativeVectorMatrixEXT")
+                    }
+                    fallback
+                }
+            },
             convert_cooperative_vector_matrix_nv: {
                 let value = loader(c"vkConvertCooperativeVectorMatrixNV".as_ptr());
                 if let Some(value) = value {
@@ -5986,7 +6020,7 @@ impl DeviceCommands {
                 } else {
                     unsafe extern "system" fn fallback(
                         _device: Device,
-                        _info: *const ConvertCooperativeVectorMatrixInfoNV,
+                        _info: *const ConvertCooperativeVectorMatrixInfoEXT,
                     ) -> Result {
                         panic!("could not load vkConvertCooperativeVectorMatrixNV")
                     }
@@ -8332,6 +8366,20 @@ impl DeviceCommands {
                     fallback
                 }
             },
+            get_command_buffer_internal_handle_nv: {
+                let value = loader(c"vkGetCommandBufferInternalHandleNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _command_buffer: CommandBuffer,
+                        _handle: *mut VkInternalHandleNV,
+                    ) {
+                        panic!("could not load vkGetCommandBufferInternalHandleNV")
+                    }
+                    fallback
+                }
+            },
             get_cuda_module_cache_nv: {
                 let value = loader(c"vkGetCudaModuleCacheNV".as_ptr());
                 if let Some(value) = value {
@@ -8820,6 +8868,20 @@ impl DeviceCommands {
                         _layout: *mut SubresourceLayout2,
                     ) {
                         panic!("could not load vkGetDeviceImageSubresourceLayoutKHR")
+                    }
+                    fallback
+                }
+            },
+            get_device_internal_handle_nv: {
+                let value = loader(c"vkGetDeviceInternalHandleNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _device: Device,
+                        _handle: *mut VkInternalHandleNV,
+                    ) {
+                        panic!("could not load vkGetDeviceInternalHandleNV")
                     }
                     fallback
                 }
@@ -10009,6 +10071,20 @@ impl DeviceCommands {
                         _checkpoint_data: *mut CheckpointDataNV,
                     ) {
                         panic!("could not load vkGetQueueCheckpointDataNV")
+                    }
+                    fallback
+                }
+            },
+            get_queue_internal_handle_nv: {
+                let value = loader(c"vkGetQueueInternalHandleNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _queue: Queue,
+                        _handle: *mut VkInternalHandleNV,
+                    ) {
+                        panic!("could not load vkGetQueueInternalHandleNV")
                     }
                     fallback
                 }
@@ -11908,6 +11984,7 @@ pub struct InstanceCommands {
     pub enumerate_physical_device_shader_instrumentation_metrics_arm:
         PFN_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM,
     pub enumerate_physical_devices: PFN_vkEnumeratePhysicalDevices,
+    pub get_application_driver_state_data_nv: PFN_vkGetApplicationDriverStateDataNV,
     pub get_device_proc_addr: PFN_vkGetDeviceProcAddr,
     pub get_display_mode_properties2_khr: PFN_vkGetDisplayModeProperties2KHR,
     pub get_display_mode_properties_khr: PFN_vkGetDisplayModePropertiesKHR,
@@ -11927,6 +12004,8 @@ pub struct InstanceCommands {
         PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR,
     pub get_physical_device_cooperative_matrix_properties_nv:
         PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV,
+    pub get_physical_device_cooperative_vector_properties_ext:
+        PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT,
     pub get_physical_device_cooperative_vector_properties_nv:
         PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV,
     pub get_physical_device_descriptor_size_ext: PFN_vkGetPhysicalDeviceDescriptorSizeEXT,
@@ -11968,6 +12047,7 @@ pub struct InstanceCommands {
     pub get_physical_device_image_format_properties2: PFN_vkGetPhysicalDeviceImageFormatProperties2,
     pub get_physical_device_image_format_properties2_khr:
         PFN_vkGetPhysicalDeviceImageFormatProperties2KHR,
+    pub get_physical_device_internal_handle_nv: PFN_vkGetPhysicalDeviceInternalHandleNV,
     pub get_physical_device_memory_properties: PFN_vkGetPhysicalDeviceMemoryProperties,
     pub get_physical_device_memory_properties2: PFN_vkGetPhysicalDeviceMemoryProperties2,
     pub get_physical_device_memory_properties2_khr: PFN_vkGetPhysicalDeviceMemoryProperties2KHR,
@@ -12042,6 +12122,7 @@ pub struct InstanceCommands {
     pub queue_end_debug_utils_label_ext: PFN_vkQueueEndDebugUtilsLabelEXT,
     pub queue_insert_debug_utils_label_ext: PFN_vkQueueInsertDebugUtilsLabelEXT,
     pub release_display_ext: PFN_vkReleaseDisplayEXT,
+    pub restore_application_driver_state_nv: PFN_vkRestoreApplicationDriverStateNV,
     pub set_debug_utils_object_name_ext: PFN_vkSetDebugUtilsObjectNameEXT,
     pub set_debug_utils_object_tag_ext: PFN_vkSetDebugUtilsObjectTagEXT,
     pub submit_debug_utils_message_ext: PFN_vkSubmitDebugUtilsMessageEXT,
@@ -12682,6 +12763,21 @@ impl InstanceCommands {
                     fallback
                 }
             },
+            get_application_driver_state_data_nv: {
+                let value = loader(c"vkGetApplicationDriverStateDataNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _physical_device: PhysicalDevice,
+                        _data_size: *mut usize,
+                        _data: *mut c_void,
+                    ) -> Result {
+                        panic!("could not load vkGetApplicationDriverStateDataNV")
+                    }
+                    fallback
+                }
+            },
             get_device_proc_addr: {
                 let value = loader(c"vkGetDeviceProcAddr".as_ptr());
                 if let Some(value) = value {
@@ -12884,6 +12980,21 @@ impl InstanceCommands {
                     fallback
                 }
             },
+            get_physical_device_cooperative_vector_properties_ext: {
+                let value = loader(c"vkGetPhysicalDeviceCooperativeVectorPropertiesEXT".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _physical_device: PhysicalDevice,
+                        _property_count: *mut u32,
+                        _properties: *mut CooperativeVectorPropertiesEXT,
+                    ) -> Result {
+                        panic!("could not load vkGetPhysicalDeviceCooperativeVectorPropertiesEXT")
+                    }
+                    fallback
+                }
+            },
             get_physical_device_cooperative_vector_properties_nv: {
                 let value = loader(c"vkGetPhysicalDeviceCooperativeVectorPropertiesNV".as_ptr());
                 if let Some(value) = value {
@@ -12892,7 +13003,7 @@ impl InstanceCommands {
                     unsafe extern "system" fn fallback(
                         _physical_device: PhysicalDevice,
                         _property_count: *mut u32,
-                        _properties: *mut CooperativeVectorPropertiesNV,
+                        _properties: *mut CooperativeVectorPropertiesEXT,
                     ) -> Result {
                         panic!("could not load vkGetPhysicalDeviceCooperativeVectorPropertiesNV")
                     }
@@ -13276,6 +13387,20 @@ impl InstanceCommands {
                         _image_format_properties: *mut ImageFormatProperties2,
                     ) -> Result {
                         panic!("could not load vkGetPhysicalDeviceImageFormatProperties2KHR")
+                    }
+                    fallback
+                }
+            },
+            get_physical_device_internal_handle_nv: {
+                let value = loader(c"vkGetPhysicalDeviceInternalHandleNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _physical_device: PhysicalDevice,
+                        _handle: *mut VkInternalHandleNV,
+                    ) {
+                        panic!("could not load vkGetPhysicalDeviceInternalHandleNV")
                     }
                     fallback
                 }
@@ -14033,6 +14158,20 @@ impl InstanceCommands {
                         _display: DisplayKHR,
                     ) -> Result {
                         panic!("could not load vkReleaseDisplayEXT")
+                    }
+                    fallback
+                }
+            },
+            restore_application_driver_state_nv: {
+                let value = loader(c"vkRestoreApplicationDriverStateNV".as_ptr());
+                if let Some(value) = value {
+                    mem::transmute(value)
+                } else {
+                    unsafe extern "system" fn fallback(
+                        _physical_device: PhysicalDevice,
+                        _restore_info: *const ApplicationDriverStateRestoreInfoNV,
+                    ) -> Result {
+                        panic!("could not load vkRestoreApplicationDriverStateNV")
                     }
                     fallback
                 }

@@ -201,6 +201,7 @@ impl AccelerationStructureTypeKHR {
     pub const BOTTOM_LEVEL: Self = Self(1);
     pub const GENERIC: Self = Self(2);
     pub const OPACITY_MICROMAP: Self = Self(1000623000);
+    pub const MID_LEVEL_AMDX: Self = Self(1000648000);
 
     /// Constructs an instance of this enum with the supplied underlying value.
     #[inline]
@@ -222,6 +223,7 @@ impl fmt::Debug for AccelerationStructureTypeKHR {
             1 => write!(f, "BOTTOM_LEVEL"),
             2 => write!(f, "GENERIC"),
             1000623000 => write!(f, "OPACITY_MICROMAP"),
+            1000648000 => write!(f, "MID_LEVEL_AMDX"),
             _ => self.0.fmt(f),
         }
     }
@@ -1103,8 +1105,6 @@ impl ComponentTypeKHR {
     pub const UINT32: Self = Self(9);
     pub const UINT64: Self = Self(10);
     pub const BFLOAT16: Self = Self(1000141000);
-    pub const SINT8_PACKED_NV: Self = Self(1000491000);
-    pub const UINT8_PACKED_NV: Self = Self(1000491001);
     pub const FLOAT8_E4M3_EXT: Self = Self(1000491002);
     pub const FLOAT8_E5M2_EXT: Self = Self(1000491003);
     pub const FLOAT6_E2M3_EXT: Self = Self(1000672000);
@@ -1112,6 +1112,8 @@ impl ComponentTypeKHR {
     pub const FLOAT4_E2M1_EXT: Self = Self(1000672002);
     pub const FLOAT8_UNSIGNED_E8M0_EXT: Self = Self(1000672003);
     pub const MXINT8_EXT: Self = Self(1000672004);
+    pub const SINT8_PACKED_EXT: Self = Self(1000491000);
+    pub const UINT8_PACKED_EXT: Self = Self(1000491001);
 
     /// Constructs an instance of this enum with the supplied underlying value.
     #[inline]
@@ -1141,8 +1143,6 @@ impl fmt::Debug for ComponentTypeKHR {
             9 => write!(f, "UINT32"),
             10 => write!(f, "UINT64"),
             1000141000 => write!(f, "BFLOAT16"),
-            1000491000 => write!(f, "SINT8_PACKED_NV"),
-            1000491001 => write!(f, "UINT8_PACKED_NV"),
             1000491002 => write!(f, "FLOAT8_E4M3_EXT"),
             1000491003 => write!(f, "FLOAT8_E5M2_EXT"),
             1000672000 => write!(f, "FLOAT6_E2M3_EXT"),
@@ -1150,6 +1150,8 @@ impl fmt::Debug for ComponentTypeKHR {
             1000672002 => write!(f, "FLOAT4_E2M1_EXT"),
             1000672003 => write!(f, "FLOAT8_UNSIGNED_E8M0_EXT"),
             1000672004 => write!(f, "MXINT8_EXT"),
+            1000491000 => write!(f, "SINT8_PACKED_EXT"),
+            1000491001 => write!(f, "UINT8_PACKED_EXT"),
             _ => self.0.fmt(f),
         }
     }
@@ -1219,12 +1221,12 @@ impl fmt::Debug for ConservativeRasterizationModeEXT {
     }
 }
 
-/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorMatrixLayoutNV.html>
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorMatrixLayoutEXT.html>
 #[repr(transparent)]
 #[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
-pub struct CooperativeVectorMatrixLayoutNV(i32);
+pub struct CooperativeVectorMatrixLayoutEXT(i32);
 
-impl CooperativeVectorMatrixLayoutNV {
+impl CooperativeVectorMatrixLayoutEXT {
     pub const ROW_MAJOR: Self = Self(0);
     pub const COLUMN_MAJOR: Self = Self(1);
     pub const INFERENCING_OPTIMAL: Self = Self(2);
@@ -1243,7 +1245,7 @@ impl CooperativeVectorMatrixLayoutNV {
     }
 }
 
-impl fmt::Debug for CooperativeVectorMatrixLayoutNV {
+impl fmt::Debug for CooperativeVectorMatrixLayoutEXT {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self.0 {
             0 => write!(f, "ROW_MAJOR"),
@@ -2460,6 +2462,11 @@ impl DriverId {
     pub const MESA_GFXSTREAM: Self = Self(29);
     pub const APE_SOFT: Self = Self(30);
     pub const RESERVED_31: Self = Self(31);
+    pub const APEX: Self = Self(32);
+    pub const NIKKI: Self = Self(33);
+    pub const MOMOTEN: Self = Self(34);
+    pub const AURORA_BOREALIS: Self = Self(35);
+    pub const MESA_DORAJI: Self = Self(36);
 
     /// Constructs an instance of this enum with the supplied underlying value.
     #[inline]
@@ -2508,6 +2515,11 @@ impl fmt::Debug for DriverId {
             29 => write!(f, "MESA_GFXSTREAM"),
             30 => write!(f, "APE_SOFT"),
             31 => write!(f, "RESERVED_31"),
+            32 => write!(f, "APEX"),
+            33 => write!(f, "NIKKI"),
+            34 => write!(f, "MOMOTEN"),
+            35 => write!(f, "AURORA_BOREALIS"),
+            36 => write!(f, "MESA_DORAJI"),
             _ => self.0.fmt(f),
         }
     }
@@ -3788,6 +3800,38 @@ impl fmt::Debug for GpaSampleTypeAMD {
             0 => write!(f, "CUMULATIVE"),
             1 => write!(f, "TRACE"),
             2 => write!(f, "TIMING"),
+            _ => self.0.fmt(f),
+        }
+    }
+}
+
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkHdrSmpteSt209450PowerPreferenceGOOGLE.html>
+#[repr(transparent)]
+#[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+pub struct HdrSmpteSt209450PowerPreferenceGOOGLE(i32);
+
+impl HdrSmpteSt209450PowerPreferenceGOOGLE {
+    pub const HDR_SMPTE_ST_209450_POWER_PREFERENCE_COLOR_ACCURACY: Self = Self(0);
+    pub const HDR_SMPTE_ST_209450_POWER_PREFERENCE_LOW_POWER: Self = Self(1);
+
+    /// Constructs an instance of this enum with the supplied underlying value.
+    #[inline]
+    pub const fn from_raw(value: i32) -> Self {
+        Self(value)
+    }
+
+    /// Gets the underlying value for this enum instance.
+    #[inline]
+    pub const fn as_raw(self) -> i32 {
+        self.0
+    }
+}
+
+impl fmt::Debug for HdrSmpteSt209450PowerPreferenceGOOGLE {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self.0 {
+            0 => write!(f, "HDR_SMPTE_ST_209450_POWER_PREFERENCE_COLOR_ACCURACY"),
+            1 => write!(f, "HDR_SMPTE_ST_209450_POWER_PREFERENCE_LOW_POWER"),
             _ => self.0.fmt(f),
         }
     }
@@ -6128,6 +6172,7 @@ impl Result {
     pub const OPERATION_NOT_DEFERRED_KHR: Self = Self(1000268003);
     pub const ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR: Self = Self(-1000299000);
     pub const ERROR_COMPRESSION_EXHAUSTED_EXT: Self = Self(-1000338000);
+    pub const ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV: Self = Self(-1000432000);
     pub const INCOMPATIBLE_SHADER_BINARY_EXT: Self = Self(1000482000);
     pub const PIPELINE_BINARY_MISSING_KHR: Self = Self(1000483000);
     pub const ERROR_NOT_ENOUGH_SPACE_KHR: Self = Self(-1000483000);
@@ -6195,6 +6240,7 @@ impl fmt::Debug for Result {
             1000268003 => write!(f, "OPERATION_NOT_DEFERRED_KHR"),
             -1000299000 => write!(f, "ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR"),
             -1000338000 => write!(f, "ERROR_COMPRESSION_EXHAUSTED_EXT"),
+            -1000432000 => write!(f, "ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV"),
             1000482000 => write!(f, "INCOMPATIBLE_SHADER_BINARY_EXT"),
             1000483000 => write!(f, "PIPELINE_BINARY_MISSING_KHR"),
             -1000483000 => write!(f, "ERROR_NOT_ENOUGH_SPACE_KHR"),
@@ -6253,6 +6299,7 @@ impl fmt::Display for Result {
             1000268003 => write!(f, "A deferred operation was requested and no operations were deferred."),
             -1000299000 => write!(f, "The specified Video Std parameters do not adhere to the syntactic or semantic requirements of the used video compression standard, or values derived from parameters according to the rules defined by the used video compression standard do not adhere to the capabilities of the video compression standard or the implementation."),
             -1000338000 => write!(f, "An image creation failed because internal resources required for compression are exhausted. This must only be returned when fixed-rate compression is requested."),
+            -1000432000 => write!(f, "ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV"),
             1000482000 => write!(f, "The provided binary shader code is not compatible with this device."),
             1000483000 => write!(f, "The application attempted to create a pipeline binary by querying an internal cache, but the internal cache entry did not exist."),
             -1000483000 => write!(f, "The application did not provide enough space to return all the required data."),
@@ -7352,8 +7399,6 @@ impl StructureType {
     pub const DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT: Self = Self(1000158006);
     pub const VALIDATION_CACHE_CREATE_INFO_EXT: Self = Self(1000160000);
     pub const SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT: Self = Self(1000160001);
-    pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR: Self = Self(1000163000);
-    pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR: Self = Self(1000163001);
     pub const PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV: Self = Self(1000164000);
     pub const PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV: Self = Self(1000164001);
     pub const PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV: Self = Self(1000164002);
@@ -7729,6 +7774,9 @@ impl StructureType {
     pub const ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV: Self = Self(1000429009);
     pub const ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV: Self = Self(1000429010);
     pub const PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV: Self = Self(1000430000);
+    pub const PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV: Self = Self(1000432000);
+    pub const PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV: Self = Self(1000432001);
+    pub const APPLICATION_DRIVER_STATE_RESTORE_INFO_NV: Self = Self(1000432002);
     pub const PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR: Self = Self(1000434000);
     pub const APPLICATION_PARAMETERS_EXT: Self = Self(1000435000);
     pub const PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT: Self =
@@ -7841,9 +7889,6 @@ impl StructureType {
     pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV: Self = Self(1000490000);
     pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV: Self = Self(1000490001);
     pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: Self = Self(1000491000);
-    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491001);
-    pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491002);
-    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self(1000491004);
     pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV: Self = Self(1000492000);
     pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV: Self = Self(1000492001);
     pub const PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT: Self = Self(1000351000);
@@ -8122,6 +8167,8 @@ impl StructureType {
         Self(1000642000);
     pub const COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV: Self = Self(1000645000);
     pub const PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV: Self = Self(1000645001);
+    pub const PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX: Self =
+        Self(1000648000);
     pub const PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR: Self = Self(1000498000);
     pub const PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR: Self = Self(1000657000);
     pub const QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR: Self =
@@ -8139,6 +8186,7 @@ impl StructureType {
     pub const PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR: Self = Self(1000668004);
     pub const IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR: Self = Self(1000668005);
     pub const SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR: Self = Self(1000668006);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM: Self = Self(1000670000);
     pub const PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT: Self = Self(1000672000);
     pub const PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE: Self =
         Self(1000673000);
@@ -8149,16 +8197,45 @@ impl StructureType {
         Self(1000676001);
     pub const PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM: Self =
         Self(1000676002);
+    pub const PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT: Self = Self(1000677000);
     pub const PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT: Self = Self(1000678000);
+    pub const PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT: Self =
+        Self(1000679000);
+    pub const PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR: Self = Self(1000680000);
+    pub const PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR: Self = Self(1000680001);
     pub const PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT: Self = Self(1000687000);
     pub const IMAGE_TILING_CONTROL_CREATE_INFO_EXT: Self = Self(1000687001);
     pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV: Self = Self(1000689000);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT: Self = Self(1000699000);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1000491001);
+    pub const COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1000491002);
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT: Self = Self(1000491004);
+    pub const PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT: Self =
+        Self(1000705000);
     pub const PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV: Self = Self(1000707000);
+    pub const PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL: Self = Self(1000708000);
     pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE: Self =
         Self(1000709000);
     pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE: Self =
         Self(1000709001);
     pub const BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE: Self = Self(1000709002);
+    pub const PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV: Self = Self(1000714000);
+    pub const YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV: Self = Self(1000714001);
+    pub const PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV: Self =
+        Self(1000715000);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV: Self = Self(1000715001);
+    pub const VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV: Self =
+        Self(1000715002);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV: Self = Self(1000715003);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV: Self = Self(1000715005);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV: Self = Self(1000715006);
+    pub const PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV: Self =
+        Self(1000717000);
+    pub const VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV: Self = Self(1000717001);
+    pub const VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV: Self = Self(1000717002);
+    pub const PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE: Self = Self(1000718000);
+    pub const HDR_SMPTE_ST_209450_GOOGLE: Self = Self(1000718001);
+    pub const SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE: Self = Self(1000718002);
 
     /// Constructs an instance of this enum with the supplied underlying value.
     #[inline]
@@ -8708,8 +8785,6 @@ impl fmt::Debug for StructureType {
             1000158006 => write!(f, "DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT"),
             1000160000 => write!(f, "VALIDATION_CACHE_CREATE_INFO_EXT"),
             1000160001 => write!(f, "SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT"),
-            1000163000 => write!(f, "PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR"),
-            1000163001 => write!(f, "PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR"),
             1000164000 => write!(
                 f,
                 "PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV"
@@ -9191,6 +9266,9 @@ impl fmt::Debug for StructureType {
             ),
             1000429010 => write!(f, "ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV"),
             1000430000 => write!(f, "PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV"),
+            1000432000 => write!(f, "PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV"),
+            1000432001 => write!(f, "PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV"),
+            1000432002 => write!(f, "APPLICATION_DRIVER_STATE_RESTORE_INFO_NV"),
             1000434000 => write!(
                 f,
                 "PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR"
@@ -9333,9 +9411,6 @@ impl fmt::Debug for StructureType {
                 "PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV"
             ),
             1000491000 => write!(f, "PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV"),
-            1000491001 => write!(f, "PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV"),
-            1000491002 => write!(f, "COOPERATIVE_VECTOR_PROPERTIES_NV"),
-            1000491004 => write!(f, "CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV"),
             1000492000 => write!(
                 f,
                 "PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV"
@@ -9732,6 +9807,10 @@ impl fmt::Debug for StructureType {
             ),
             1000645000 => write!(f, "COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV"),
             1000645001 => write!(f, "PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV"),
+            1000648000 => write!(
+                f,
+                "PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX"
+            ),
             1000498000 => write!(
                 f,
                 "PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR"
@@ -9759,6 +9838,7 @@ impl fmt::Debug for StructureType {
             1000668004 => write!(f, "PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR"),
             1000668005 => write!(f, "IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR"),
             1000668006 => write!(f, "SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR"),
+            1000670000 => write!(f, "PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM"),
             1000672000 => write!(
                 f,
                 "PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT"
@@ -9778,14 +9858,33 @@ impl fmt::Debug for StructureType {
                 f,
                 "PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM"
             ),
+            1000677000 => write!(
+                f,
+                "PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT"
+            ),
             1000678000 => write!(f, "PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT"),
+            1000679000 => write!(
+                f,
+                "PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT"
+            ),
+            1000680000 => write!(f, "PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR"),
+            1000680001 => write!(f, "PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR"),
             1000687000 => write!(f, "PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT"),
             1000687001 => write!(f, "IMAGE_TILING_CONTROL_CREATE_INFO_EXT"),
             1000689000 => write!(
                 f,
                 "PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV"
             ),
+            1000699000 => write!(f, "PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT"),
+            1000491001 => write!(f, "PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT"),
+            1000491002 => write!(f, "COOPERATIVE_VECTOR_PROPERTIES_EXT"),
+            1000491004 => write!(f, "CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT"),
+            1000705000 => write!(
+                f,
+                "PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT"
+            ),
             1000707000 => write!(f, "PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV"),
+            1000708000 => write!(f, "PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL"),
             1000709000 => write!(
                 f,
                 "PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE"
@@ -9795,6 +9894,35 @@ impl fmt::Debug for StructureType {
                 "PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE"
             ),
             1000709002 => write!(f, "BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE"),
+            1000714000 => write!(f, "PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV"),
+            1000714001 => write!(f, "YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV"),
+            1000715000 => write!(
+                f,
+                "PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV"
+            ),
+            1000715001 => write!(f, "VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV"),
+            1000715002 => write!(
+                f,
+                "VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV"
+            ),
+            1000715003 => write!(f, "VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV"),
+            1000715005 => write!(
+                f,
+                "VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV"
+            ),
+            1000715006 => write!(f, "VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV"),
+            1000717000 => write!(
+                f,
+                "PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV"
+            ),
+            1000717001 => write!(
+                f,
+                "VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV"
+            ),
+            1000717002 => write!(f, "VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV"),
+            1000718000 => write!(f, "PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE"),
+            1000718001 => write!(f, "HDR_SMPTE_ST_209450_GOOGLE"),
+            1000718002 => write!(f, "SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE"),
             _ => self.0.fmt(f),
         }
     }
@@ -10235,6 +10363,7 @@ impl VendorId {
     pub const POCL: Self = Self(65542);
     pub const MOBILEYE: Self = Self(65543);
     pub const APE: Self = Self(65544);
+    pub const APEX: Self = Self(65545);
 
     /// Constructs an instance of this enum with the supplied underlying value.
     #[inline]
@@ -10261,6 +10390,7 @@ impl fmt::Debug for VendorId {
             65542 => write!(f, "POCL"),
             65543 => write!(f, "MOBILEYE"),
             65544 => write!(f, "APE"),
+            65545 => write!(f, "APEX"),
             _ => self.0.fmt(f),
         }
     }
@@ -10371,6 +10501,38 @@ impl fmt::Debug for VideoEncodeAV1RateControlGroupKHR {
     }
 }
 
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeDownsamplingFilterClassNV.html>
+#[repr(transparent)]
+#[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+pub struct VideoEncodeDownsamplingFilterClassNV(i32);
+
+impl VideoEncodeDownsamplingFilterClassNV {
+    pub const LOW_PASS: Self = Self(0);
+    pub const POINT_SAMPLED: Self = Self(1);
+
+    /// Constructs an instance of this enum with the supplied underlying value.
+    #[inline]
+    pub const fn from_raw(value: i32) -> Self {
+        Self(value)
+    }
+
+    /// Gets the underlying value for this enum instance.
+    #[inline]
+    pub const fn as_raw(self) -> i32 {
+        self.0
+    }
+}
+
+impl fmt::Debug for VideoEncodeDownsamplingFilterClassNV {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self.0 {
+            0 => write!(f, "LOW_PASS"),
+            1 => write!(f, "POINT_SAMPLED"),
+            _ => self.0.fmt(f),
+        }
+    }
+}
+
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeTuningModeKHR.html>
 #[repr(transparent)]
 #[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -10459,6 +10621,8 @@ pub type AccelerationStructureTypeNV = AccelerationStructureTypeKHR;
 pub type ChromaLocationKHR = ChromaLocation;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkComponentTypeNV.html>
 pub type ComponentTypeNV = ComponentTypeKHR;
+/// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCooperativeVectorMatrixLayoutNV.html>
+pub type CooperativeVectorMatrixLayoutNV = CooperativeVectorMatrixLayoutEXT;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkCopyAccelerationStructureModeNV.html>
 pub type CopyAccelerationStructureModeNV = CopyAccelerationStructureModeKHR;
 /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkDescriptorUpdateTemplateTypeKHR.html>
