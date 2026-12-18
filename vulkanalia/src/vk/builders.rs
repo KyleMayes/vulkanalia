@@ -3611,6 +3611,72 @@ unsafe impl Cast for AntiLagPresentationInfoAMDBuilder {
     }
 }
 
+unsafe impl Cast for ApplicationDriverStateRestoreInfoNV {
+    type Target = ApplicationDriverStateRestoreInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl<'b> HasBuilder<'b> for ApplicationDriverStateRestoreInfoNV {
+    type Builder = ApplicationDriverStateRestoreInfoNVBuilder<'b>;
+}
+
+/// A builder for a [`ApplicationDriverStateRestoreInfoNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct ApplicationDriverStateRestoreInfoNVBuilder<'b> {
+    value: ApplicationDriverStateRestoreInfoNV,
+    _marker: PhantomData<&'b ()>,
+}
+
+impl<'b> ApplicationDriverStateRestoreInfoNVBuilder<'b> {
+    #[inline]
+    pub fn restore_data_size(mut self, restore_data_size: usize) -> Self {
+        self.value.restore_data_size = restore_data_size;
+        self
+    }
+
+    #[inline]
+    pub fn restore_data(mut self, restore_data: &'b [u8]) -> Self {
+        self.value.restore_data_size = restore_data.len() as usize;
+        self.value.restore_data = restore_data.as_ptr().cast();
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> ApplicationDriverStateRestoreInfoNV {
+        self.value
+    }
+}
+
+impl ops::Deref for ApplicationDriverStateRestoreInfoNVBuilder<'_> {
+    type Target = ApplicationDriverStateRestoreInfoNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for ApplicationDriverStateRestoreInfoNVBuilder<'_> {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for ApplicationDriverStateRestoreInfoNVBuilder<'_> {
+    type Target = ApplicationDriverStateRestoreInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 /// A Vulkan struct that can be used to extend a [`ApplicationInfo`].
 pub unsafe trait ExtendsApplicationInfo: fmt::Debug {}
 unsafe impl ExtendsApplicationInfo for ApplicationParametersEXT {}
@@ -11582,8 +11648,8 @@ unsafe impl Cast for ConformanceVersionBuilder {
     }
 }
 
-unsafe impl Cast for ConvertCooperativeVectorMatrixInfoNV {
-    type Target = ConvertCooperativeVectorMatrixInfoNV;
+unsafe impl Cast for ConvertCooperativeVectorMatrixInfoEXT {
+    type Target = ConvertCooperativeVectorMatrixInfoEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -11591,19 +11657,19 @@ unsafe impl Cast for ConvertCooperativeVectorMatrixInfoNV {
     }
 }
 
-impl<'b> HasBuilder<'b> for ConvertCooperativeVectorMatrixInfoNV {
-    type Builder = ConvertCooperativeVectorMatrixInfoNVBuilder<'b>;
+impl<'b> HasBuilder<'b> for ConvertCooperativeVectorMatrixInfoEXT {
+    type Builder = ConvertCooperativeVectorMatrixInfoEXTBuilder<'b>;
 }
 
-/// A builder for a [`ConvertCooperativeVectorMatrixInfoNV`].
+/// A builder for a [`ConvertCooperativeVectorMatrixInfoEXT`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct ConvertCooperativeVectorMatrixInfoNVBuilder<'b> {
-    value: ConvertCooperativeVectorMatrixInfoNV,
+pub struct ConvertCooperativeVectorMatrixInfoEXTBuilder<'b> {
+    value: ConvertCooperativeVectorMatrixInfoEXT,
     _marker: PhantomData<&'b ()>,
 }
 
-impl<'b> ConvertCooperativeVectorMatrixInfoNVBuilder<'b> {
+impl<'b> ConvertCooperativeVectorMatrixInfoEXTBuilder<'b> {
     #[inline]
     pub fn src_size(mut self, src_size: usize) -> Self {
         self.value.src_size = src_size;
@@ -11653,7 +11719,7 @@ impl<'b> ConvertCooperativeVectorMatrixInfoNVBuilder<'b> {
     }
 
     #[inline]
-    pub fn src_layout(mut self, src_layout: CooperativeVectorMatrixLayoutNV) -> Self {
+    pub fn src_layout(mut self, src_layout: CooperativeVectorMatrixLayoutEXT) -> Self {
         self.value.src_layout = src_layout;
         self
     }
@@ -11665,7 +11731,7 @@ impl<'b> ConvertCooperativeVectorMatrixInfoNVBuilder<'b> {
     }
 
     #[inline]
-    pub fn dst_layout(mut self, dst_layout: CooperativeVectorMatrixLayoutNV) -> Self {
+    pub fn dst_layout(mut self, dst_layout: CooperativeVectorMatrixLayoutEXT) -> Self {
         self.value.dst_layout = dst_layout;
         self
     }
@@ -11677,13 +11743,13 @@ impl<'b> ConvertCooperativeVectorMatrixInfoNVBuilder<'b> {
     }
 
     #[inline]
-    pub fn build(self) -> ConvertCooperativeVectorMatrixInfoNV {
+    pub fn build(self) -> ConvertCooperativeVectorMatrixInfoEXT {
         self.value
     }
 }
 
-impl ops::Deref for ConvertCooperativeVectorMatrixInfoNVBuilder<'_> {
-    type Target = ConvertCooperativeVectorMatrixInfoNV;
+impl ops::Deref for ConvertCooperativeVectorMatrixInfoEXTBuilder<'_> {
+    type Target = ConvertCooperativeVectorMatrixInfoEXT;
 
     #[inline]
     fn deref(&self) -> &Self::Target {
@@ -11691,15 +11757,15 @@ impl ops::Deref for ConvertCooperativeVectorMatrixInfoNVBuilder<'_> {
     }
 }
 
-impl ops::DerefMut for ConvertCooperativeVectorMatrixInfoNVBuilder<'_> {
+impl ops::DerefMut for ConvertCooperativeVectorMatrixInfoEXTBuilder<'_> {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for ConvertCooperativeVectorMatrixInfoNVBuilder<'_> {
-    type Target = ConvertCooperativeVectorMatrixInfoNV;
+unsafe impl Cast for ConvertCooperativeVectorMatrixInfoEXTBuilder<'_> {
+    type Target = ConvertCooperativeVectorMatrixInfoEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -12119,8 +12185,8 @@ unsafe impl Cast for CooperativeMatrixPropertiesNVBuilder {
     }
 }
 
-unsafe impl Cast for CooperativeVectorPropertiesNV {
-    type Target = CooperativeVectorPropertiesNV;
+unsafe impl Cast for CooperativeVectorPropertiesEXT {
+    type Target = CooperativeVectorPropertiesEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -12128,18 +12194,18 @@ unsafe impl Cast for CooperativeVectorPropertiesNV {
     }
 }
 
-impl HasBuilder<'static> for CooperativeVectorPropertiesNV {
-    type Builder = CooperativeVectorPropertiesNVBuilder;
+impl HasBuilder<'static> for CooperativeVectorPropertiesEXT {
+    type Builder = CooperativeVectorPropertiesEXTBuilder;
 }
 
-/// A builder for a [`CooperativeVectorPropertiesNV`].
+/// A builder for a [`CooperativeVectorPropertiesEXT`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct CooperativeVectorPropertiesNVBuilder {
-    value: CooperativeVectorPropertiesNV,
+pub struct CooperativeVectorPropertiesEXTBuilder {
+    value: CooperativeVectorPropertiesEXT,
 }
 
-impl CooperativeVectorPropertiesNVBuilder {
+impl CooperativeVectorPropertiesEXTBuilder {
     #[inline]
     pub fn input_type(mut self, input_type: ComponentTypeKHR) -> Self {
         self.value.input_type = input_type;
@@ -12177,13 +12243,13 @@ impl CooperativeVectorPropertiesNVBuilder {
     }
 
     #[inline]
-    pub fn build(self) -> CooperativeVectorPropertiesNV {
+    pub fn build(self) -> CooperativeVectorPropertiesEXT {
         self.value
     }
 }
 
-impl ops::Deref for CooperativeVectorPropertiesNVBuilder {
-    type Target = CooperativeVectorPropertiesNV;
+impl ops::Deref for CooperativeVectorPropertiesEXTBuilder {
+    type Target = CooperativeVectorPropertiesEXT;
 
     #[inline]
     fn deref(&self) -> &Self::Target {
@@ -12191,15 +12257,15 @@ impl ops::Deref for CooperativeVectorPropertiesNVBuilder {
     }
 }
 
-impl ops::DerefMut for CooperativeVectorPropertiesNVBuilder {
+impl ops::DerefMut for CooperativeVectorPropertiesEXTBuilder {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for CooperativeVectorPropertiesNVBuilder {
-    type Target = CooperativeVectorPropertiesNV;
+unsafe impl Cast for CooperativeVectorPropertiesEXTBuilder {
+    type Target = CooperativeVectorPropertiesEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -20379,6 +20445,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceAccelerationStructureFeatu
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceAddressBindingReportFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceAmigoProfilingFeaturesSEC {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceAntiLagFeaturesAMD {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceApplicationDriverStateFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo
     for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT
 {
@@ -20405,7 +20472,9 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixConversio
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixFeaturesNV {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeVectorFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCooperativeVectorFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCopyMemoryIndirectFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceCopyMemoryIndirectFeaturesNV {}
@@ -20459,6 +20528,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceExternalMemorySciBufFeatur
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceExternalSciSync2FeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceExternalSciSyncFeaturesNV {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceFaultFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceFaultFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceFeatures2 {}
@@ -20475,6 +20545,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceFrameBoundaryFeaturesEXT {
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceGlobalPriorityQueryFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceGpaFeaturesAMD {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceHdrVividFeaturesHUAWEI {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceHostImageCopyFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceHostQueryResetFeatures {}
@@ -20501,6 +20572,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceLineRasterizationFeatures 
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceLinearColorAttachmentFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance10FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance11FeaturesKHR {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance12FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance4Features {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance5Features {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMaintenance6Features {}
@@ -20513,6 +20585,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMemoryPriorityFeaturesEXT 
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMeshShaderFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMeshShaderFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMultiDrawFeaturesEXT {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceMultiviewFeatures {}
@@ -20538,7 +20611,6 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePipelineOpacityMicromapFea
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePipelinePropertiesFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePipelineProtectedAccessFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePipelineRobustnessFeatures {}
-unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePortabilitySubsetFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePresentBarrierFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePresentId2FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDevicePresentIdFeaturesKHR {}
@@ -20592,6 +20664,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderCoreBuiltinsFeatures
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderDemoteToHelperInvocationFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderDrawParametersFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderEnqueueFeaturesAMDX {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderExpectAssumeFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceShaderFloat16Int8Features {}
@@ -20642,14 +20715,20 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceTransformFeedbackFeaturesE
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceUniformBufferStandardLayoutFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVariablePointersFeatures {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVertexAttributeDivisorFeatures {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVertexAttributeRobustnessFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVertexInputDynamicStateFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoDecodeVP9FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeAV1FeaturesKHR {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR {}
+unsafe impl ExtendsDeviceCreateInfo
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV
+{
+}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoMaintenance1FeaturesKHR {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceVideoMaintenance2FeaturesKHR {}
@@ -20662,6 +20741,7 @@ unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceWorkgroupMemoryExplicitLay
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceYcbcrDegammaFeaturesQCOM {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceYcbcrImageArraysFeaturesEXT {}
+unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT {}
 unsafe impl ExtendsDeviceCreateInfo for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures {}
 
@@ -22840,6 +22920,12 @@ impl<'b> DeviceQueueCreateInfoBuilder<'b> {
     #[inline]
     pub fn queue_family_index(mut self, queue_family_index: u32) -> Self {
         self.value.queue_family_index = queue_family_index;
+        self
+    }
+
+    #[inline]
+    pub fn queue_count(mut self, queue_count: u32) -> Self {
+        self.value.queue_count = queue_count;
         self
     }
 
@@ -31812,6 +31898,7 @@ unsafe impl Cast for GraphicsShaderGroupCreateInfoNVBuilder<'_> {
 
 /// A Vulkan struct that can be used to extend a [`HdrMetadataEXT`].
 pub unsafe trait ExtendsHdrMetadataEXT: fmt::Debug {}
+unsafe impl ExtendsHdrMetadataEXT for HdrSmpteSt209450GOOGLE {}
 unsafe impl ExtendsHdrMetadataEXT for HdrVividDynamicMetadataHUAWEI {}
 
 unsafe impl Cast for HdrMetadataEXT {
@@ -31926,6 +32013,75 @@ impl ops::DerefMut for HdrMetadataEXTBuilder<'_> {
 
 unsafe impl Cast for HdrMetadataEXTBuilder<'_> {
     type Target = HdrMetadataEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for HdrSmpteSt209450GOOGLE {
+    type Target = HdrSmpteSt209450GOOGLE;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl<'b> HasBuilder<'b> for HdrSmpteSt209450GOOGLE {
+    type Builder = HdrSmpteSt209450GOOGLEBuilder<'b>;
+}
+
+/// A builder for a [`HdrSmpteSt209450GOOGLE`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct HdrSmpteSt209450GOOGLEBuilder<'b> {
+    value: HdrSmpteSt209450GOOGLE,
+    _marker: PhantomData<&'b ()>,
+}
+
+impl<'b> HdrSmpteSt209450GOOGLEBuilder<'b> {
+    #[inline]
+    pub fn metadata(mut self, metadata: &'b [u8]) -> Self {
+        self.value.metadata_size = metadata.len() as usize;
+        self.value.metadata = metadata.as_ptr().cast();
+        self
+    }
+
+    #[inline]
+    pub fn power_preference(
+        mut self,
+        power_preference: HdrSmpteSt209450PowerPreferenceGOOGLE,
+    ) -> Self {
+        self.value.power_preference = power_preference;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> HdrSmpteSt209450GOOGLE {
+        self.value
+    }
+}
+
+impl ops::Deref for HdrSmpteSt209450GOOGLEBuilder<'_> {
+    type Target = HdrSmpteSt209450GOOGLE;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for HdrSmpteSt209450GOOGLEBuilder<'_> {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for HdrSmpteSt209450GOOGLEBuilder<'_> {
+    type Target = HdrSmpteSt209450GOOGLE;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -33151,6 +33307,7 @@ unsafe impl ExtendsImageCreateInfo for ImportMetalTextureInfoEXT {}
 unsafe impl ExtendsImageCreateInfo for OpaqueCaptureDataCreateInfoEXT {}
 unsafe impl ExtendsImageCreateInfo for OpaqueCaptureDescriptorDataCreateInfoEXT {}
 unsafe impl ExtendsImageCreateInfo for OpticalFlowImageFormatInfoNV {}
+unsafe impl ExtendsImageCreateInfo for VideoEncodeDownsampledPictureImageCreateInfoNV {}
 unsafe impl ExtendsImageCreateInfo for VideoProfileListInfoKHR {}
 
 unsafe impl Cast for ImageCreateInfo {
@@ -33786,6 +33943,7 @@ unsafe impl ExtendsImageFormatProperties2 for NativeBufferUsageOHOS {}
 unsafe impl ExtendsImageFormatProperties2 for SamplerYcbcrConversionImageFormatProperties {}
 unsafe impl ExtendsImageFormatProperties2 for SubsampledImageFormatPropertiesEXT {}
 unsafe impl ExtendsImageFormatProperties2 for TextureLODGatherFormatPropertiesAMD {}
+unsafe impl ExtendsImageFormatProperties2 for YcbcrImageMipmapsImageFormatPropertiesNV {}
 
 unsafe impl Cast for ImageFormatProperties2 {
     type Target = ImageFormatProperties2;
@@ -39664,6 +39822,10 @@ unsafe impl Cast for MemoryBarrierBuilder {
     }
 }
 
+/// A Vulkan struct that can be used to extend a [`MemoryBarrier2`].
+pub unsafe trait ExtendsMemoryBarrier2: fmt::Debug {}
+unsafe impl ExtendsMemoryBarrier2 for MemoryBarrierAccessFlags3KHR {}
+
 unsafe impl Cast for MemoryBarrier2 {
     type Target = MemoryBarrier2;
 
@@ -39673,18 +39835,28 @@ unsafe impl Cast for MemoryBarrier2 {
     }
 }
 
-impl HasBuilder<'static> for MemoryBarrier2 {
-    type Builder = MemoryBarrier2Builder;
+impl<'b> HasBuilder<'b> for MemoryBarrier2 {
+    type Builder = MemoryBarrier2Builder<'b>;
 }
 
 /// A builder for a [`MemoryBarrier2`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct MemoryBarrier2Builder {
+pub struct MemoryBarrier2Builder<'b> {
     value: MemoryBarrier2,
+    _marker: PhantomData<&'b ()>,
 }
 
-impl MemoryBarrier2Builder {
+impl<'b> MemoryBarrier2Builder<'b> {
+    #[inline]
+    pub fn push_next<T>(mut self, next: &'b mut impl Cast<Target = T>) -> Self
+    where
+        T: ExtendsMemoryBarrier2,
+    {
+        self.next = merge(self.next as *mut c_void, NonNull::from(next).cast());
+        self
+    }
+
     #[inline]
     pub fn src_stage_mask(mut self, src_stage_mask: PipelineStageFlags2) -> Self {
         self.value.src_stage_mask = src_stage_mask;
@@ -39715,7 +39887,7 @@ impl MemoryBarrier2Builder {
     }
 }
 
-impl ops::Deref for MemoryBarrier2Builder {
+impl ops::Deref for MemoryBarrier2Builder<'_> {
     type Target = MemoryBarrier2;
 
     #[inline]
@@ -39724,14 +39896,14 @@ impl ops::Deref for MemoryBarrier2Builder {
     }
 }
 
-impl ops::DerefMut for MemoryBarrier2Builder {
+impl ops::DerefMut for MemoryBarrier2Builder<'_> {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for MemoryBarrier2Builder {
+unsafe impl Cast for MemoryBarrier2Builder<'_> {
     type Target = MemoryBarrier2;
 
     #[inline]
@@ -41069,6 +41241,10 @@ unsafe impl Cast for MemoryPriorityAllocateInfoEXTBuilder {
     }
 }
 
+/// A Vulkan struct that can be used to extend a [`MemoryRangeBarrierKHR`].
+pub unsafe trait ExtendsMemoryRangeBarrierKHR: fmt::Debug {}
+unsafe impl ExtendsMemoryRangeBarrierKHR for MemoryBarrierAccessFlags3KHR {}
+
 unsafe impl Cast for MemoryRangeBarrierKHR {
     type Target = MemoryRangeBarrierKHR;
 
@@ -41078,18 +41254,28 @@ unsafe impl Cast for MemoryRangeBarrierKHR {
     }
 }
 
-impl HasBuilder<'static> for MemoryRangeBarrierKHR {
-    type Builder = MemoryRangeBarrierKHRBuilder;
+impl<'b> HasBuilder<'b> for MemoryRangeBarrierKHR {
+    type Builder = MemoryRangeBarrierKHRBuilder<'b>;
 }
 
 /// A builder for a [`MemoryRangeBarrierKHR`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct MemoryRangeBarrierKHRBuilder {
+pub struct MemoryRangeBarrierKHRBuilder<'b> {
     value: MemoryRangeBarrierKHR,
+    _marker: PhantomData<&'b ()>,
 }
 
-impl MemoryRangeBarrierKHRBuilder {
+impl<'b> MemoryRangeBarrierKHRBuilder<'b> {
+    #[inline]
+    pub fn push_next<T>(mut self, next: &'b mut impl Cast<Target = T>) -> Self
+    where
+        T: ExtendsMemoryRangeBarrierKHR,
+    {
+        self.next = merge(self.next as *mut c_void, NonNull::from(next).cast());
+        self
+    }
+
     #[inline]
     pub fn src_stage_mask(mut self, src_stage_mask: PipelineStageFlags2) -> Self {
         self.value.src_stage_mask = src_stage_mask;
@@ -41147,7 +41333,7 @@ impl MemoryRangeBarrierKHRBuilder {
     }
 }
 
-impl ops::Deref for MemoryRangeBarrierKHRBuilder {
+impl ops::Deref for MemoryRangeBarrierKHRBuilder<'_> {
     type Target = MemoryRangeBarrierKHR;
 
     #[inline]
@@ -41156,14 +41342,14 @@ impl ops::Deref for MemoryRangeBarrierKHRBuilder {
     }
 }
 
-impl ops::DerefMut for MemoryRangeBarrierKHRBuilder {
+impl ops::DerefMut for MemoryRangeBarrierKHRBuilder<'_> {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for MemoryRangeBarrierKHRBuilder {
+unsafe impl Cast for MemoryRangeBarrierKHRBuilder<'_> {
     type Target = MemoryRangeBarrierKHR;
 
     #[inline]
@@ -41171,10 +41357,6 @@ unsafe impl Cast for MemoryRangeBarrierKHRBuilder {
         self.value
     }
 }
-
-/// A Vulkan struct that can be used to extend a [`MemoryRangeBarriersInfoKHR`].
-pub unsafe trait ExtendsMemoryRangeBarriersInfoKHR: fmt::Debug {}
-unsafe impl ExtendsMemoryRangeBarriersInfoKHR for MemoryBarrierAccessFlags3KHR {}
 
 unsafe impl Cast for MemoryRangeBarriersInfoKHR {
     type Target = MemoryRangeBarriersInfoKHR;
@@ -41198,15 +41380,6 @@ pub struct MemoryRangeBarriersInfoKHRBuilder<'b> {
 }
 
 impl<'b> MemoryRangeBarriersInfoKHRBuilder<'b> {
-    #[inline]
-    pub fn push_next<T>(mut self, next: &'b mut impl Cast<Target = T>) -> Self
-    where
-        T: ExtendsMemoryRangeBarriersInfoKHR,
-    {
-        self.next = merge(self.next as *mut c_void, NonNull::from(next).cast());
-        self
-    }
-
     #[inline]
     pub fn memory_range_barriers(
         mut self,
@@ -41817,7 +41990,7 @@ impl<'b> MetalSurfaceCreateInfoEXTBuilder<'b> {
     }
 
     #[inline]
-    pub fn layer(mut self, layer: *const CAMetalLayer) -> Self {
+    pub fn layer(mut self, layer: *mut CAMetalLayer) -> Self {
         self.value.layer = layer;
         self
     }
@@ -46122,6 +46295,125 @@ unsafe impl Cast for PhysicalDeviceAntiLagFeaturesAMDBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceApplicationDriverStateFeaturesNV {
+    type Target = PhysicalDeviceApplicationDriverStateFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceApplicationDriverStateFeaturesNV {
+    type Builder = PhysicalDeviceApplicationDriverStateFeaturesNVBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceApplicationDriverStateFeaturesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceApplicationDriverStateFeaturesNVBuilder {
+    value: PhysicalDeviceApplicationDriverStateFeaturesNV,
+}
+
+impl PhysicalDeviceApplicationDriverStateFeaturesNVBuilder {
+    #[inline]
+    pub fn application_driver_state(mut self, application_driver_state: bool) -> Self {
+        self.value.application_driver_state = application_driver_state as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceApplicationDriverStateFeaturesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceApplicationDriverStateFeaturesNVBuilder {
+    type Target = PhysicalDeviceApplicationDriverStateFeaturesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceApplicationDriverStateFeaturesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceApplicationDriverStateFeaturesNVBuilder {
+    type Target = PhysicalDeviceApplicationDriverStateFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceApplicationDriverStatePropertiesNV {
+    type Target = PhysicalDeviceApplicationDriverStatePropertiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceApplicationDriverStatePropertiesNV {
+    type Builder = PhysicalDeviceApplicationDriverStatePropertiesNVBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceApplicationDriverStatePropertiesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceApplicationDriverStatePropertiesNVBuilder {
+    value: PhysicalDeviceApplicationDriverStatePropertiesNV,
+}
+
+impl PhysicalDeviceApplicationDriverStatePropertiesNVBuilder {
+    #[inline]
+    pub fn driver_state_compat_uuid(
+        mut self,
+        driver_state_compat_uuid: impl Into<ByteArray<UUID_SIZE>>,
+    ) -> Self {
+        self.value.driver_state_compat_uuid = driver_state_compat_uuid.into();
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceApplicationDriverStatePropertiesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceApplicationDriverStatePropertiesNVBuilder {
+    type Target = PhysicalDeviceApplicationDriverStatePropertiesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceApplicationDriverStatePropertiesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceApplicationDriverStatePropertiesNVBuilder {
+    type Target = PhysicalDeviceApplicationDriverStatePropertiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT {
     type Target = PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT;
 
@@ -48229,6 +48521,64 @@ unsafe impl Cast for PhysicalDeviceCooperativeMatrixInfo2EXTBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    type Target = PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+    type Builder = PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder {
+    value: PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM,
+}
+
+impl PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder {
+    #[inline]
+    pub fn cooperative_matrix_arm_layouts(mut self, cooperative_matrix_arm_layouts: bool) -> Self {
+        self.value.cooperative_matrix_arm_layouts = cooperative_matrix_arm_layouts as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder {
+    type Target = PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARMBuilder {
+    type Target = PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT {
     type Target = PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT;
 
@@ -48440,6 +48790,80 @@ unsafe impl Cast for PhysicalDeviceCooperativeMatrixPropertiesNVBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceCooperativeVectorFeaturesEXT {
+    type Target = PhysicalDeviceCooperativeVectorFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceCooperativeVectorFeaturesEXT {
+    type Builder = PhysicalDeviceCooperativeVectorFeaturesEXTBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceCooperativeVectorFeaturesEXT`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceCooperativeVectorFeaturesEXTBuilder {
+    value: PhysicalDeviceCooperativeVectorFeaturesEXT,
+}
+
+impl PhysicalDeviceCooperativeVectorFeaturesEXTBuilder {
+    #[inline]
+    pub fn cooperative_vector(mut self, cooperative_vector: bool) -> Self {
+        self.value.cooperative_vector = cooperative_vector as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn cooperative_vector_training(mut self, cooperative_vector_training: bool) -> Self {
+        self.value.cooperative_vector_training = cooperative_vector_training as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn cooperative_vector_robust_buffer_access(
+        mut self,
+        cooperative_vector_robust_buffer_access: bool,
+    ) -> Self {
+        self.value.cooperative_vector_robust_buffer_access =
+            cooperative_vector_robust_buffer_access as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceCooperativeVectorFeaturesEXT {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceCooperativeVectorFeaturesEXTBuilder {
+    type Target = PhysicalDeviceCooperativeVectorFeaturesEXT;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceCooperativeVectorFeaturesEXTBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceCooperativeVectorFeaturesEXTBuilder {
+    type Target = PhysicalDeviceCooperativeVectorFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceCooperativeVectorFeaturesNV {
     type Target = PhysicalDeviceCooperativeVectorFeaturesNV;
 
@@ -48504,8 +48928,8 @@ unsafe impl Cast for PhysicalDeviceCooperativeVectorFeaturesNVBuilder {
     }
 }
 
-unsafe impl Cast for PhysicalDeviceCooperativeVectorPropertiesNV {
-    type Target = PhysicalDeviceCooperativeVectorPropertiesNV;
+unsafe impl Cast for PhysicalDeviceCooperativeVectorPropertiesEXT {
+    type Target = PhysicalDeviceCooperativeVectorPropertiesEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -48513,18 +48937,18 @@ unsafe impl Cast for PhysicalDeviceCooperativeVectorPropertiesNV {
     }
 }
 
-impl HasBuilder<'static> for PhysicalDeviceCooperativeVectorPropertiesNV {
-    type Builder = PhysicalDeviceCooperativeVectorPropertiesNVBuilder;
+impl HasBuilder<'static> for PhysicalDeviceCooperativeVectorPropertiesEXT {
+    type Builder = PhysicalDeviceCooperativeVectorPropertiesEXTBuilder;
 }
 
-/// A builder for a [`PhysicalDeviceCooperativeVectorPropertiesNV`].
+/// A builder for a [`PhysicalDeviceCooperativeVectorPropertiesEXT`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
-    value: PhysicalDeviceCooperativeVectorPropertiesNV,
+pub struct PhysicalDeviceCooperativeVectorPropertiesEXTBuilder {
+    value: PhysicalDeviceCooperativeVectorPropertiesEXT,
 }
 
-impl PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
+impl PhysicalDeviceCooperativeVectorPropertiesEXTBuilder {
     #[inline]
     pub fn cooperative_vector_supported_stages(
         mut self,
@@ -48564,13 +48988,13 @@ impl PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
     }
 
     #[inline]
-    pub fn build(self) -> PhysicalDeviceCooperativeVectorPropertiesNV {
+    pub fn build(self) -> PhysicalDeviceCooperativeVectorPropertiesEXT {
         self.value
     }
 }
 
-impl ops::Deref for PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
-    type Target = PhysicalDeviceCooperativeVectorPropertiesNV;
+impl ops::Deref for PhysicalDeviceCooperativeVectorPropertiesEXTBuilder {
+    type Target = PhysicalDeviceCooperativeVectorPropertiesEXT;
 
     #[inline]
     fn deref(&self) -> &Self::Target {
@@ -48578,15 +49002,15 @@ impl ops::Deref for PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
     }
 }
 
-impl ops::DerefMut for PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
+impl ops::DerefMut for PhysicalDeviceCooperativeVectorPropertiesEXTBuilder {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for PhysicalDeviceCooperativeVectorPropertiesNVBuilder {
-    type Target = PhysicalDeviceCooperativeVectorPropertiesNV;
+unsafe impl Cast for PhysicalDeviceCooperativeVectorPropertiesEXTBuilder {
+    type Target = PhysicalDeviceCooperativeVectorPropertiesEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -54730,6 +55154,64 @@ unsafe impl Cast for PhysicalDeviceExternalSciSyncFeaturesNVBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    type Target = PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    type Builder = PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder {
+    value: PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT,
+}
+
+impl PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder {
+    #[inline]
+    pub fn external_semaphore_drm_syncobj(mut self, external_semaphore_drm_syncobj: bool) -> Self {
+        self.value.external_semaphore_drm_syncobj = external_semaphore_drm_syncobj as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder {
+    type Target = PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXTBuilder {
+    type Target = PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 /// A Vulkan struct that can be used to extend a [`PhysicalDeviceExternalSemaphoreInfo`].
 pub unsafe trait ExtendsPhysicalDeviceExternalSemaphoreInfo: fmt::Debug {}
 unsafe impl ExtendsPhysicalDeviceExternalSemaphoreInfo for SemaphoreTypeCreateInfo {}
@@ -55509,6 +55991,7 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceAccelerationStructu
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceAddressBindingReportFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceAmigoProfilingFeaturesSEC {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceAntiLagFeaturesAMD {}
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceApplicationDriverStateFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2
     for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT
 {
@@ -55547,10 +56030,12 @@ unsafe impl ExtendsPhysicalDeviceFeatures2
 }
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCooperativeMatrixFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCooperativeMatrixFeaturesNV {}
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {}
 unsafe impl ExtendsPhysicalDeviceFeatures2
     for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
 {
 }
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCooperativeVectorFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCooperativeVectorFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCopyMemoryIndirectFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceCopyMemoryIndirectFeaturesNV {}
@@ -55616,6 +56101,10 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceExternalMemorySciBu
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceExternalSciSync2FeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceExternalSciSyncFeaturesNV {}
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceFaultFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceFaultFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceFormatPackFeaturesARM {}
@@ -55634,6 +56123,7 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceFrameBoundaryFeatur
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceGlobalPriorityQueryFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceGpaFeaturesAMD {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT {}
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceHdrVividFeaturesHUAWEI {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceHostImageCopyFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceHostQueryResetFeatures {}
@@ -55666,6 +56156,7 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceLineRasterizationFe
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceLinearColorAttachmentFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance10FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance11FeaturesKHR {}
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance12FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance4Features {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance5Features {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMaintenance6Features {}
@@ -55678,6 +56169,10 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMemoryPriorityFeatu
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMeshShaderFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMeshShaderFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceMultiDrawFeaturesEXT {}
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2
     for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT
 {
@@ -55727,7 +56222,6 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePipelineOpacityMicr
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePipelinePropertiesFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePipelineProtectedAccessFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePipelineRobustnessFeatures {}
-unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePortabilitySubsetFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePresentBarrierFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePresentId2FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDevicePresentIdFeaturesKHR {}
@@ -55796,6 +56290,10 @@ unsafe impl ExtendsPhysicalDeviceFeatures2
     for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD
 {
 }
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceShaderEnqueueFeaturesAMDX {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceShaderExpectAssumeFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceShaderFloat16Int8Features {}
@@ -55858,14 +56356,26 @@ unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceTransformFeedbackFe
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceUniformBufferStandardLayoutFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVariablePointersFeatures {}
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVertexAttributeDivisorFeatures {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVertexAttributeRobustnessFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVertexInputDynamicStateFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoDecodeVP9FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoEncodeAV1FeaturesKHR {}
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR {}
+unsafe impl ExtendsPhysicalDeviceFeatures2
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV
+{
+}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoMaintenance1FeaturesKHR {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceVideoMaintenance2FeaturesKHR {}
@@ -55881,6 +56391,7 @@ unsafe impl ExtendsPhysicalDeviceFeatures2
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceYcbcrDegammaFeaturesQCOM {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceYcbcrImageArraysFeaturesEXT {}
+unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT {}
 unsafe impl ExtendsPhysicalDeviceFeatures2 for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures {}
 
@@ -57973,6 +58484,64 @@ unsafe impl Cast for PhysicalDeviceGroupPropertiesBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    type Target = PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+    type Builder = PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder {
+    value: PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE,
+}
+
+impl PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder {
+    #[inline]
+    pub fn hdr_smpte_st209450(mut self, hdr_smpte_st209450: bool) -> Self {
+        self.value.hdr_smpte_st209450 = hdr_smpte_st209450 as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder {
+    type Target = PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLEBuilder {
+    type Target = PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceHdrVividFeaturesHUAWEI {
     type Target = PhysicalDeviceHdrVividFeaturesHUAWEI;
 
@@ -58712,6 +59281,10 @@ unsafe impl ExtendsPhysicalDeviceImageFormatInfo2 for OpticalFlowImageFormatInfo
 unsafe impl ExtendsPhysicalDeviceImageFormatInfo2 for PhysicalDeviceExternalImageFormatInfo {}
 unsafe impl ExtendsPhysicalDeviceImageFormatInfo2 for PhysicalDeviceImageDrmFormatModifierInfoEXT {}
 unsafe impl ExtendsPhysicalDeviceImageFormatInfo2 for PhysicalDeviceImageViewImageFormatInfoEXT {}
+unsafe impl ExtendsPhysicalDeviceImageFormatInfo2
+    for VideoEncodeDownsampledPictureImageCreateInfoNV
+{
+}
 unsafe impl ExtendsPhysicalDeviceImageFormatInfo2 for VideoProfileListInfoKHR {}
 
 unsafe impl Cast for PhysicalDeviceImageFormatInfo2 {
@@ -59553,6 +60126,76 @@ impl ops::DerefMut for PhysicalDeviceIndexTypeUint8FeaturesBuilder {
 
 unsafe impl Cast for PhysicalDeviceIndexTypeUint8FeaturesBuilder {
     type Target = PhysicalDeviceIndexTypeUint8Features;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceInfoPropertiesINTEL {
+    type Target = PhysicalDeviceInfoPropertiesINTEL;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceInfoPropertiesINTEL {
+    type Builder = PhysicalDeviceInfoPropertiesINTELBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceInfoPropertiesINTEL`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceInfoPropertiesINTELBuilder {
+    value: PhysicalDeviceInfoPropertiesINTEL,
+}
+
+impl PhysicalDeviceInfoPropertiesINTELBuilder {
+    #[inline]
+    pub fn device_ip_version_arch(mut self, device_ip_version_arch: u32) -> Self {
+        self.value.device_ip_version_arch = device_ip_version_arch;
+        self
+    }
+
+    #[inline]
+    pub fn device_ip_version_release(mut self, device_ip_version_release: u32) -> Self {
+        self.value.device_ip_version_release = device_ip_version_release;
+        self
+    }
+
+    #[inline]
+    pub fn device_ip_version_revision(mut self, device_ip_version_revision: u32) -> Self {
+        self.value.device_ip_version_revision = device_ip_version_revision;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceInfoPropertiesINTEL {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceInfoPropertiesINTELBuilder {
+    type Target = PhysicalDeviceInfoPropertiesINTEL;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceInfoPropertiesINTELBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceInfoPropertiesINTELBuilder {
+    type Target = PhysicalDeviceInfoPropertiesINTEL;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -61580,6 +62223,122 @@ impl ops::DerefMut for PhysicalDeviceMaintenance11FeaturesKHRBuilder {
 
 unsafe impl Cast for PhysicalDeviceMaintenance11FeaturesKHRBuilder {
     type Target = PhysicalDeviceMaintenance11FeaturesKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMaintenance12FeaturesKHR {
+    type Target = PhysicalDeviceMaintenance12FeaturesKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceMaintenance12FeaturesKHR {
+    type Builder = PhysicalDeviceMaintenance12FeaturesKHRBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceMaintenance12FeaturesKHR`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceMaintenance12FeaturesKHRBuilder {
+    value: PhysicalDeviceMaintenance12FeaturesKHR,
+}
+
+impl PhysicalDeviceMaintenance12FeaturesKHRBuilder {
+    #[inline]
+    pub fn maintenance12(mut self, maintenance12: bool) -> Self {
+        self.value.maintenance12 = maintenance12 as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceMaintenance12FeaturesKHR {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceMaintenance12FeaturesKHRBuilder {
+    type Target = PhysicalDeviceMaintenance12FeaturesKHR;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceMaintenance12FeaturesKHRBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMaintenance12FeaturesKHRBuilder {
+    type Target = PhysicalDeviceMaintenance12FeaturesKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMaintenance12PropertiesKHR {
+    type Target = PhysicalDeviceMaintenance12PropertiesKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceMaintenance12PropertiesKHR {
+    type Builder = PhysicalDeviceMaintenance12PropertiesKHRBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceMaintenance12PropertiesKHR`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceMaintenance12PropertiesKHRBuilder {
+    value: PhysicalDeviceMaintenance12PropertiesKHR,
+}
+
+impl PhysicalDeviceMaintenance12PropertiesKHRBuilder {
+    #[inline]
+    pub fn max_input_attachment_index(mut self, max_input_attachment_index: u32) -> Self {
+        self.value.max_input_attachment_index = max_input_attachment_index;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceMaintenance12PropertiesKHR {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceMaintenance12PropertiesKHRBuilder {
+    type Target = PhysicalDeviceMaintenance12PropertiesKHR;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceMaintenance12PropertiesKHRBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMaintenance12PropertiesKHRBuilder {
+    type Target = PhysicalDeviceMaintenance12PropertiesKHR;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -63635,6 +64394,68 @@ impl ops::DerefMut for PhysicalDeviceMultiDrawPropertiesEXTBuilder {
 
 unsafe impl Cast for PhysicalDeviceMultiDrawPropertiesEXTBuilder {
     type Target = PhysicalDeviceMultiDrawPropertiesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+    type Target = PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+    type Builder = PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder {
+    value: PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX,
+}
+
+impl PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder {
+    #[inline]
+    pub fn multi_level_acceleration_structure(
+        mut self,
+        multi_level_acceleration_structure: bool,
+    ) -> Self {
+        self.value.multi_level_acceleration_structure =
+            multi_level_acceleration_structure as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder {
+    type Target = PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDXBuilder {
+    type Target = PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -66169,226 +66990,6 @@ unsafe impl Cast for PhysicalDevicePointClippingPropertiesBuilder {
     }
 }
 
-unsafe impl Cast for PhysicalDevicePortabilitySubsetFeaturesKHR {
-    type Target = PhysicalDevicePortabilitySubsetFeaturesKHR;
-
-    #[inline]
-    fn into(self) -> Self::Target {
-        self
-    }
-}
-
-impl HasBuilder<'static> for PhysicalDevicePortabilitySubsetFeaturesKHR {
-    type Builder = PhysicalDevicePortabilitySubsetFeaturesKHRBuilder;
-}
-
-/// A builder for a [`PhysicalDevicePortabilitySubsetFeaturesKHR`].
-#[repr(transparent)]
-#[derive(Copy, Clone, Debug, Default)]
-pub struct PhysicalDevicePortabilitySubsetFeaturesKHRBuilder {
-    value: PhysicalDevicePortabilitySubsetFeaturesKHR,
-}
-
-impl PhysicalDevicePortabilitySubsetFeaturesKHRBuilder {
-    #[inline]
-    pub fn constant_alpha_color_blend_factors(
-        mut self,
-        constant_alpha_color_blend_factors: bool,
-    ) -> Self {
-        self.value.constant_alpha_color_blend_factors =
-            constant_alpha_color_blend_factors as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn events(mut self, events: bool) -> Self {
-        self.value.events = events as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn image_view_format_reinterpretation(
-        mut self,
-        image_view_format_reinterpretation: bool,
-    ) -> Self {
-        self.value.image_view_format_reinterpretation =
-            image_view_format_reinterpretation as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn image_view_format_swizzle(mut self, image_view_format_swizzle: bool) -> Self {
-        self.value.image_view_format_swizzle = image_view_format_swizzle as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn image_view_2d_on_3d_image(mut self, image_view_2d_on_3d_image: bool) -> Self {
-        self.value.image_view_2d_on_3d_image = image_view_2d_on_3d_image as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn multisample_array_image(mut self, multisample_array_image: bool) -> Self {
-        self.value.multisample_array_image = multisample_array_image as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn mutable_comparison_samplers(mut self, mutable_comparison_samplers: bool) -> Self {
-        self.value.mutable_comparison_samplers = mutable_comparison_samplers as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn point_polygons(mut self, point_polygons: bool) -> Self {
-        self.value.point_polygons = point_polygons as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn sampler_mip_lod_bias(mut self, sampler_mip_lod_bias: bool) -> Self {
-        self.value.sampler_mip_lod_bias = sampler_mip_lod_bias as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn separate_stencil_mask_ref(mut self, separate_stencil_mask_ref: bool) -> Self {
-        self.value.separate_stencil_mask_ref = separate_stencil_mask_ref as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn shader_sample_rate_interpolation_functions(
-        mut self,
-        shader_sample_rate_interpolation_functions: bool,
-    ) -> Self {
-        self.value.shader_sample_rate_interpolation_functions =
-            shader_sample_rate_interpolation_functions as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn tessellation_isolines(mut self, tessellation_isolines: bool) -> Self {
-        self.value.tessellation_isolines = tessellation_isolines as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn tessellation_point_mode(mut self, tessellation_point_mode: bool) -> Self {
-        self.value.tessellation_point_mode = tessellation_point_mode as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn triangle_fans(mut self, triangle_fans: bool) -> Self {
-        self.value.triangle_fans = triangle_fans as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn vertex_attribute_access_beyond_stride(
-        mut self,
-        vertex_attribute_access_beyond_stride: bool,
-    ) -> Self {
-        self.value.vertex_attribute_access_beyond_stride =
-            vertex_attribute_access_beyond_stride as Bool32;
-        self
-    }
-
-    #[inline]
-    pub fn build(self) -> PhysicalDevicePortabilitySubsetFeaturesKHR {
-        self.value
-    }
-}
-
-impl ops::Deref for PhysicalDevicePortabilitySubsetFeaturesKHRBuilder {
-    type Target = PhysicalDevicePortabilitySubsetFeaturesKHR;
-
-    #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
-}
-
-impl ops::DerefMut for PhysicalDevicePortabilitySubsetFeaturesKHRBuilder {
-    #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.value
-    }
-}
-
-unsafe impl Cast for PhysicalDevicePortabilitySubsetFeaturesKHRBuilder {
-    type Target = PhysicalDevicePortabilitySubsetFeaturesKHR;
-
-    #[inline]
-    fn into(self) -> Self::Target {
-        self.value
-    }
-}
-
-unsafe impl Cast for PhysicalDevicePortabilitySubsetPropertiesKHR {
-    type Target = PhysicalDevicePortabilitySubsetPropertiesKHR;
-
-    #[inline]
-    fn into(self) -> Self::Target {
-        self
-    }
-}
-
-impl HasBuilder<'static> for PhysicalDevicePortabilitySubsetPropertiesKHR {
-    type Builder = PhysicalDevicePortabilitySubsetPropertiesKHRBuilder;
-}
-
-/// A builder for a [`PhysicalDevicePortabilitySubsetPropertiesKHR`].
-#[repr(transparent)]
-#[derive(Copy, Clone, Debug, Default)]
-pub struct PhysicalDevicePortabilitySubsetPropertiesKHRBuilder {
-    value: PhysicalDevicePortabilitySubsetPropertiesKHR,
-}
-
-impl PhysicalDevicePortabilitySubsetPropertiesKHRBuilder {
-    #[inline]
-    pub fn min_vertex_input_binding_stride_alignment(
-        mut self,
-        min_vertex_input_binding_stride_alignment: u32,
-    ) -> Self {
-        self.value.min_vertex_input_binding_stride_alignment =
-            min_vertex_input_binding_stride_alignment;
-        self
-    }
-
-    #[inline]
-    pub fn build(self) -> PhysicalDevicePortabilitySubsetPropertiesKHR {
-        self.value
-    }
-}
-
-impl ops::Deref for PhysicalDevicePortabilitySubsetPropertiesKHRBuilder {
-    type Target = PhysicalDevicePortabilitySubsetPropertiesKHR;
-
-    #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
-}
-
-impl ops::DerefMut for PhysicalDevicePortabilitySubsetPropertiesKHRBuilder {
-    #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.value
-    }
-}
-
-unsafe impl Cast for PhysicalDevicePortabilitySubsetPropertiesKHRBuilder {
-    type Target = PhysicalDevicePortabilitySubsetPropertiesKHR;
-
-    #[inline]
-    fn into(self) -> Self::Target {
-        self.value
-    }
-}
-
 unsafe impl Cast for PhysicalDevicePresentBarrierFeaturesNV {
     type Target = PhysicalDevicePresentBarrierFeaturesNV;
 
@@ -67307,6 +67908,7 @@ unsafe impl Cast for PhysicalDevicePropertiesBuilder {
 /// A Vulkan struct that can be used to extend a [`PhysicalDeviceProperties2`].
 pub unsafe trait ExtendsPhysicalDeviceProperties2: fmt::Debug {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceAccelerationStructurePropertiesKHR {}
+unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceApplicationDriverStatePropertiesNV {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceBlendOperationAdvancedPropertiesEXT {}
 unsafe impl ExtendsPhysicalDeviceProperties2
     for PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE
@@ -67331,7 +67933,7 @@ unsafe impl ExtendsPhysicalDeviceProperties2
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCooperativeMatrix2PropertiesNV {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCooperativeMatrixPropertiesKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCooperativeMatrixPropertiesNV {}
-unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCooperativeVectorPropertiesNV {}
+unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCooperativeVectorPropertiesEXT {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCopyMemoryIndirectPropertiesKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCudaKernelLaunchPropertiesNV {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceCustomBorderColorPropertiesEXT {}
@@ -67397,12 +67999,14 @@ unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceIDProperties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceImageAlignmentControlPropertiesMESA {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceImageProcessing2PropertiesQCOM {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceImageProcessingPropertiesQCOM {}
+unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceInfoPropertiesINTEL {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceInlineUniformBlockProperties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceLayeredApiPropertiesListKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceLayeredDriverPropertiesMSFT {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceLegacyVertexAttributesPropertiesEXT {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceLineRasterizationProperties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceMaintenance10PropertiesKHR {}
+unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceMaintenance12PropertiesKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceMaintenance3Properties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceMaintenance4Properties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceMaintenance5Properties {}
@@ -67436,7 +68040,6 @@ unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePerformanceQueryP
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePipelineBinaryPropertiesKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePipelineRobustnessProperties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePointClippingProperties {}
-unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePortabilitySubsetPropertiesKHR {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceProtectedMemoryProperties {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDeviceProvokingVertexPropertiesEXT {}
 unsafe impl ExtendsPhysicalDeviceProperties2 for PhysicalDevicePushConstantBankPropertiesNV {}
@@ -71627,6 +72230,68 @@ impl ops::DerefMut for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMDB
 
 unsafe impl Cast for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMDBuilder {
     type Target = PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    type Target = PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    type Builder = PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder {
+    value: PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT,
+}
+
+impl PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder {
+    #[inline]
+    pub fn shader_early_and_late_fragment_tests(
+        mut self,
+        shader_early_and_late_fragment_tests: bool,
+    ) -> Self {
+        self.value.shader_early_and_late_fragment_tests =
+            shader_early_and_late_fragment_tests as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder {
+    type Target = PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXTBuilder {
+    type Target = PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -77073,6 +77738,68 @@ unsafe impl Cast for PhysicalDeviceVariablePointersFeaturesBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    type Target = PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+    type Builder = PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder {
+    value: PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT,
+}
+
+impl PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder {
+    #[inline]
+    pub fn vertex_address_binding_unrestricted(
+        mut self,
+        vertex_address_binding_unrestricted: bool,
+    ) -> Self {
+        self.value.vertex_address_binding_unrestricted =
+            vertex_address_binding_unrestricted as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder {
+    type Target = PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXTBuilder {
+    type Target = PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceVertexAttributeDivisorFeatures {
     type Target = PhysicalDeviceVertexAttributeDivisorFeatures;
 
@@ -77502,6 +78229,67 @@ unsafe impl Cast for PhysicalDeviceVideoEncodeAV1FeaturesKHRBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV {
+    type Target = PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV {
+    type Builder = PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder {
+    value: PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV,
+}
+
+impl PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder {
+    #[inline]
+    pub fn video_encode_downsampled_pictures(
+        mut self,
+        video_encode_downsampled_pictures: bool,
+    ) -> Self {
+        self.value.video_encode_downsampled_pictures = video_encode_downsampled_pictures as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder {
+    type Target = PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNVBuilder {
+    type Target = PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR {
     type Target = PhysicalDeviceVideoEncodeFeedback2FeaturesKHR;
 
@@ -77737,6 +78525,68 @@ impl ops::DerefMut for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHRBuilde
 
 unsafe impl Cast for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHRBuilder {
     type Target = PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV {
+    type Target = PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV {
+    type Builder = PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder {
+    value: PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV,
+}
+
+impl PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder {
+    #[inline]
+    pub fn video_encode_rate_limited_quantization_map(
+        mut self,
+        video_encode_rate_limited_quantization_map: bool,
+    ) -> Self {
+        self.value.video_encode_rate_limited_quantization_map =
+            video_encode_rate_limited_quantization_map as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder {
+    type Target = PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNVBuilder {
+    type Target = PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -80734,6 +81584,64 @@ unsafe impl Cast for PhysicalDeviceYcbcrImageArraysFeaturesEXTBuilder {
     }
 }
 
+unsafe impl Cast for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    type Target = PhysicalDeviceYcbcrImageMipmapsFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    type Builder = PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder;
+}
+
+/// A builder for a [`PhysicalDeviceYcbcrImageMipmapsFeaturesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder {
+    value: PhysicalDeviceYcbcrImageMipmapsFeaturesNV,
+}
+
+impl PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder {
+    #[inline]
+    pub fn ycbcr_image_mipmaps(mut self, ycbcr_image_mipmaps: bool) -> Self {
+        self.value.ycbcr_image_mipmaps = ycbcr_image_mipmaps as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> PhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder {
+    type Target = PhysicalDeviceYcbcrImageMipmapsFeaturesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for PhysicalDeviceYcbcrImageMipmapsFeaturesNVBuilder {
+    type Target = PhysicalDeviceYcbcrImageMipmapsFeaturesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT {
     type Target = PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT;
 
@@ -82234,6 +83142,13 @@ unsafe impl Cast for PipelineCreateFlags2CreateInfoBuilder {
     }
 }
 
+/// A Vulkan struct that can be used to extend a [`PipelineCreateInfoKHR`].
+pub unsafe trait ExtendsPipelineCreateInfoKHR: fmt::Debug {}
+unsafe impl ExtendsPipelineCreateInfoKHR for ComputePipelineCreateInfo {}
+unsafe impl ExtendsPipelineCreateInfoKHR for ExecutionGraphPipelineCreateInfoAMDX {}
+unsafe impl ExtendsPipelineCreateInfoKHR for GraphicsPipelineCreateInfo {}
+unsafe impl ExtendsPipelineCreateInfoKHR for RayTracingPipelineCreateInfoKHR {}
+
 unsafe impl Cast for PipelineCreateInfoKHR {
     type Target = PipelineCreateInfoKHR;
 
@@ -82243,25 +83158,35 @@ unsafe impl Cast for PipelineCreateInfoKHR {
     }
 }
 
-impl HasBuilder<'static> for PipelineCreateInfoKHR {
-    type Builder = PipelineCreateInfoKHRBuilder;
+impl<'b> HasBuilder<'b> for PipelineCreateInfoKHR {
+    type Builder = PipelineCreateInfoKHRBuilder<'b>;
 }
 
 /// A builder for a [`PipelineCreateInfoKHR`].
 #[repr(transparent)]
 #[derive(Copy, Clone, Debug, Default)]
-pub struct PipelineCreateInfoKHRBuilder {
+pub struct PipelineCreateInfoKHRBuilder<'b> {
     value: PipelineCreateInfoKHR,
+    _marker: PhantomData<&'b ()>,
 }
 
-impl PipelineCreateInfoKHRBuilder {
+impl<'b> PipelineCreateInfoKHRBuilder<'b> {
+    #[inline]
+    pub fn push_next<T>(mut self, next: &'b mut impl Cast<Target = T>) -> Self
+    where
+        T: ExtendsPipelineCreateInfoKHR,
+    {
+        self.next = merge(self.next as *mut c_void, NonNull::from(next).cast());
+        self
+    }
+
     #[inline]
     pub fn build(self) -> PipelineCreateInfoKHR {
         self.value
     }
 }
 
-impl ops::Deref for PipelineCreateInfoKHRBuilder {
+impl ops::Deref for PipelineCreateInfoKHRBuilder<'_> {
     type Target = PipelineCreateInfoKHR;
 
     #[inline]
@@ -82270,14 +83195,14 @@ impl ops::Deref for PipelineCreateInfoKHRBuilder {
     }
 }
 
-impl ops::DerefMut for PipelineCreateInfoKHRBuilder {
+impl ops::DerefMut for PipelineCreateInfoKHRBuilder<'_> {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-unsafe impl Cast for PipelineCreateInfoKHRBuilder {
+unsafe impl Cast for PipelineCreateInfoKHRBuilder<'_> {
     type Target = PipelineCreateInfoKHR;
 
     #[inline]
@@ -94585,21 +95510,9 @@ impl<'b> ShaderCreateInfoEXTBuilder<'b> {
     }
 
     #[inline]
-    pub fn set_layout_count(mut self, set_layout_count: u32) -> Self {
-        self.value.set_layout_count = set_layout_count;
-        self
-    }
-
-    #[inline]
     pub fn set_layouts(mut self, set_layouts: &'b [DescriptorSetLayout]) -> Self {
         self.value.set_layout_count = set_layouts.len() as u32;
         self.value.set_layouts = set_layouts.as_ptr();
-        self
-    }
-
-    #[inline]
-    pub fn push_constant_range_count(mut self, push_constant_range_count: u32) -> Self {
-        self.value.push_constant_range_count = push_constant_range_count;
         self
     }
 
@@ -98108,6 +99021,7 @@ unsafe impl ExtendsSurfaceCapabilities2KHR for PresentTimingSurfaceCapabilitiesE
 unsafe impl ExtendsSurfaceCapabilities2KHR for SharedPresentSurfaceCapabilities2KHR {}
 unsafe impl ExtendsSurfaceCapabilities2KHR for SharedPresentSurfaceCapabilitiesKHR {}
 unsafe impl ExtendsSurfaceCapabilities2KHR for SurfaceCapabilitiesFullScreenExclusiveEXT {}
+unsafe impl ExtendsSurfaceCapabilities2KHR for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {}
 unsafe impl ExtendsSurfaceCapabilities2KHR for SurfaceCapabilitiesPresentBarrierNV {}
 unsafe impl ExtendsSurfaceCapabilities2KHR for SurfaceCapabilitiesPresentId2KHR {}
 unsafe impl ExtendsSurfaceCapabilities2KHR for SurfaceCapabilitiesPresentWait2KHR {}
@@ -98241,6 +99155,64 @@ impl ops::DerefMut for SurfaceCapabilitiesFullScreenExclusiveEXTBuilder {
 
 unsafe impl Cast for SurfaceCapabilitiesFullScreenExclusiveEXTBuilder {
     type Target = SurfaceCapabilitiesFullScreenExclusiveEXT;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    type Target = SurfaceCapabilitiesHdrSmpteSt209450GOOGLE;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+    type Builder = SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder;
+}
+
+/// A builder for a [`SurfaceCapabilitiesHdrSmpteSt209450GOOGLE`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder {
+    value: SurfaceCapabilitiesHdrSmpteSt209450GOOGLE,
+}
+
+impl SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder {
+    #[inline]
+    pub fn hdr_smpte_st209450_supported(mut self, hdr_smpte_st209450_supported: bool) -> Self {
+        self.value.hdr_smpte_st209450_supported = hdr_smpte_st209450_supported as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> SurfaceCapabilitiesHdrSmpteSt209450GOOGLE {
+        self.value
+    }
+}
+
+impl ops::Deref for SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder {
+    type Target = SurfaceCapabilitiesHdrSmpteSt209450GOOGLE;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for SurfaceCapabilitiesHdrSmpteSt209450GOOGLEBuilder {
+    type Target = SurfaceCapabilitiesHdrSmpteSt209450GOOGLE;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -101477,21 +102449,9 @@ pub struct TimelineSemaphoreSubmitInfoBuilder<'b> {
 
 impl<'b> TimelineSemaphoreSubmitInfoBuilder<'b> {
     #[inline]
-    pub fn wait_semaphore_value_count(mut self, wait_semaphore_value_count: u32) -> Self {
-        self.value.wait_semaphore_value_count = wait_semaphore_value_count;
-        self
-    }
-
-    #[inline]
     pub fn wait_semaphore_values(mut self, wait_semaphore_values: &'b [u64]) -> Self {
         self.value.wait_semaphore_value_count = wait_semaphore_values.len() as u32;
         self.value.wait_semaphore_values = wait_semaphore_values.as_ptr();
-        self
-    }
-
-    #[inline]
-    pub fn signal_semaphore_value_count(mut self, signal_semaphore_value_count: u32) -> Self {
-        self.value.signal_semaphore_value_count = signal_semaphore_value_count;
         self
     }
 
@@ -102640,6 +103600,7 @@ unsafe impl ExtendsVideoCapabilitiesKHR for VideoDecodeVP9CapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeAV1CapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeAV1QuantizationMapCapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeCapabilitiesKHR {}
+unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeDownsampledPicturesCapabilitiesNV {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeFeedback2CapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeH264CapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeH264QuantizationMapCapabilitiesKHR {}
@@ -102647,6 +103608,7 @@ unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeH265CapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeH265QuantizationMapCapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeIntraRefreshCapabilitiesKHR {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeQuantizationMapCapabilitiesKHR {}
+unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV {}
 unsafe impl ExtendsVideoCapabilitiesKHR for VideoEncodeRgbConversionCapabilitiesVALVE {}
 
 unsafe impl Cast for VideoCapabilitiesKHR {
@@ -106009,6 +106971,324 @@ unsafe impl Cast for VideoEncodeCapabilitiesKHRBuilder {
     }
 }
 
+unsafe impl Cast for VideoEncodeDownsampledPictureImageCreateInfoNV {
+    type Target = VideoEncodeDownsampledPictureImageCreateInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeDownsampledPictureImageCreateInfoNV {
+    type Builder = VideoEncodeDownsampledPictureImageCreateInfoNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeDownsampledPictureImageCreateInfoNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeDownsampledPictureImageCreateInfoNVBuilder {
+    value: VideoEncodeDownsampledPictureImageCreateInfoNV,
+}
+
+impl VideoEncodeDownsampledPictureImageCreateInfoNVBuilder {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.value.downsample_factors = downsample_factors;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeDownsampledPictureImageCreateInfoNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeDownsampledPictureImageCreateInfoNVBuilder {
+    type Target = VideoEncodeDownsampledPictureImageCreateInfoNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeDownsampledPictureImageCreateInfoNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPictureImageCreateInfoNVBuilder {
+    type Target = VideoEncodeDownsampledPictureImageCreateInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesCapabilitiesNV {
+    type Target = VideoEncodeDownsampledPicturesCapabilitiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeDownsampledPicturesCapabilitiesNV {
+    type Builder = VideoEncodeDownsampledPicturesCapabilitiesNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeDownsampledPicturesCapabilitiesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeDownsampledPicturesCapabilitiesNVBuilder {
+    value: VideoEncodeDownsampledPicturesCapabilitiesNV,
+}
+
+impl VideoEncodeDownsampledPicturesCapabilitiesNVBuilder {
+    #[inline]
+    pub fn flags(mut self, flags: VideoEncodeDownsampledPicturesCapabilityFlagsNV) -> Self {
+        self.value.flags = flags;
+        self
+    }
+
+    #[inline]
+    pub fn supported_reference_sources(
+        mut self,
+        supported_reference_sources: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.value.supported_reference_sources = supported_reference_sources;
+        self
+    }
+
+    #[inline]
+    pub fn min_encode_input_coded_extent(
+        mut self,
+        min_encode_input_coded_extent: impl Cast<Target = Extent2D>,
+    ) -> Self {
+        self.value.min_encode_input_coded_extent = min_encode_input_coded_extent.into();
+        self
+    }
+
+    #[inline]
+    pub fn supported_downsample_factors(
+        mut self,
+        supported_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.value.supported_downsample_factors = supported_downsample_factors;
+        self
+    }
+
+    #[inline]
+    pub fn required_components(
+        mut self,
+        required_components: VideoEncodeDownsampledPictureComponentFlagsNV,
+    ) -> Self {
+        self.value.required_components = required_components;
+        self
+    }
+
+    #[inline]
+    pub fn downsampled_picture_granularity(
+        mut self,
+        downsampled_picture_granularity: impl Cast<Target = Extent2D>,
+    ) -> Self {
+        self.value.downsampled_picture_granularity = downsampled_picture_granularity.into();
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeDownsampledPicturesCapabilitiesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeDownsampledPicturesCapabilitiesNVBuilder {
+    type Target = VideoEncodeDownsampledPicturesCapabilitiesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeDownsampledPicturesCapabilitiesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesCapabilitiesNVBuilder {
+    type Target = VideoEncodeDownsampledPicturesCapabilitiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesInfoNV {
+    type Target = VideoEncodeDownsampledPicturesInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl<'b> HasBuilder<'b> for VideoEncodeDownsampledPicturesInfoNV {
+    type Builder = VideoEncodeDownsampledPicturesInfoNVBuilder<'b>;
+}
+
+/// A builder for a [`VideoEncodeDownsampledPicturesInfoNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeDownsampledPicturesInfoNVBuilder<'b> {
+    value: VideoEncodeDownsampledPicturesInfoNV,
+    _marker: PhantomData<&'b ()>,
+}
+
+impl<'b> VideoEncodeDownsampledPicturesInfoNVBuilder<'b> {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.value.downsample_factors = downsample_factors;
+        self
+    }
+
+    #[inline]
+    pub fn downsampled_input_pictures(
+        mut self,
+        downsampled_input_pictures: &'b [impl Cast<Target = VideoPictureResourceInfoKHR>],
+    ) -> Self {
+        self.value.downsampled_input_picture_count = downsampled_input_pictures.len() as u32;
+        self.value.downsampled_input_pictures = downsampled_input_pictures.as_ptr().cast();
+        self
+    }
+
+    #[inline]
+    pub fn filter_class(mut self, filter_class: VideoEncodeDownsamplingFilterClassNV) -> Self {
+        self.value.filter_class = filter_class;
+        self
+    }
+
+    #[inline]
+    pub fn reference_source(
+        mut self,
+        reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.value.reference_source = reference_source;
+        self
+    }
+
+    #[inline]
+    pub fn components(mut self, components: VideoEncodeDownsampledPictureComponentFlagsNV) -> Self {
+        self.value.components = components;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeDownsampledPicturesInfoNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeDownsampledPicturesInfoNVBuilder<'_> {
+    type Target = VideoEncodeDownsampledPicturesInfoNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeDownsampledPicturesInfoNVBuilder<'_> {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesInfoNVBuilder<'_> {
+    type Target = VideoEncodeDownsampledPicturesInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesSessionCreateInfoNV {
+    type Target = VideoEncodeDownsampledPicturesSessionCreateInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeDownsampledPicturesSessionCreateInfoNV {
+    type Builder = VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeDownsampledPicturesSessionCreateInfoNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder {
+    value: VideoEncodeDownsampledPicturesSessionCreateInfoNV,
+}
+
+impl VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.value.downsample_factors = downsample_factors;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeDownsampledPicturesSessionCreateInfoNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder {
+    type Target = VideoEncodeDownsampledPicturesSessionCreateInfoNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeDownsampledPicturesSessionCreateInfoNVBuilder {
+    type Target = VideoEncodeDownsampledPicturesSessionCreateInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for VideoEncodeFeedback2CapabilitiesKHR {
     type Target = VideoEncodeFeedback2CapabilitiesKHR;
 
@@ -108813,10 +110093,12 @@ unsafe impl Cast for VideoEncodeH265SessionParametersGetInfoKHRBuilder {
 /// A Vulkan struct that can be used to extend a [`VideoEncodeInfoKHR`].
 pub unsafe trait ExtendsVideoEncodeInfoKHR: fmt::Debug {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeAV1PictureInfoKHR {}
+unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeDownsampledPicturesInfoNV {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeH264PictureInfoKHR {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeH265PictureInfoKHR {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeIntraRefreshInfoKHR {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeQuantizationMapInfoKHR {}
+unsafe impl ExtendsVideoEncodeInfoKHR for VideoEncodeRateLimitedQuantizationMapInfoNV {}
 unsafe impl ExtendsVideoEncodeInfoKHR for VideoInlineQueryInfoKHR {}
 
 unsafe impl Cast for VideoEncodeInfoKHR {
@@ -109164,6 +110446,82 @@ unsafe impl Cast for VideoEncodeProfileRgbConversionInfoVALVEBuilder {
     }
 }
 
+unsafe impl Cast for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV {
+    type Target = VideoEncodeQualityLevelDownsampledPicturesPropertiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV {
+    type Builder = VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeQualityLevelDownsampledPicturesPropertiesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder {
+    value: VideoEncodeQualityLevelDownsampledPicturesPropertiesNV,
+}
+
+impl VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder {
+    #[inline]
+    pub fn prefers_downsampled_pictures(mut self, prefers_downsampled_pictures: bool) -> Self {
+        self.value.prefers_downsampled_pictures = prefers_downsampled_pictures as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn preferred_reference_source(
+        mut self,
+        preferred_reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.value.preferred_reference_source = preferred_reference_source;
+        self
+    }
+
+    #[inline]
+    pub fn used_downsample_factors(
+        mut self,
+        used_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.value.used_downsample_factors = used_downsample_factors;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeQualityLevelDownsampledPicturesPropertiesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder {
+    type Target = VideoEncodeQualityLevelDownsampledPicturesPropertiesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeQualityLevelDownsampledPicturesPropertiesNVBuilder {
+    type Target = VideoEncodeQualityLevelDownsampledPicturesPropertiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
 unsafe impl Cast for VideoEncodeQualityLevelInfoKHR {
     type Target = VideoEncodeQualityLevelInfoKHR;
 
@@ -109234,6 +110592,10 @@ unsafe impl ExtendsVideoEncodeQualityLevelPropertiesKHR
 }
 unsafe impl ExtendsVideoEncodeQualityLevelPropertiesKHR
     for VideoEncodeH265QualityLevelPropertiesKHR
+{
+}
+unsafe impl ExtendsVideoEncodeQualityLevelPropertiesKHR
+    for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV
 {
 }
 
@@ -109684,6 +111046,125 @@ impl ops::DerefMut for VideoEncodeRateControlLayerInfoKHRBuilder<'_> {
 
 unsafe impl Cast for VideoEncodeRateControlLayerInfoKHRBuilder<'_> {
     type Target = VideoEncodeRateControlLayerInfoKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV {
+    type Target = VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV {
+    type Builder = VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeRateLimitedQuantizationMapCapabilitiesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder {
+    value: VideoEncodeRateLimitedQuantizationMapCapabilitiesNV,
+}
+
+impl VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder {
+    #[inline]
+    pub fn rate_limited_delta_flags(
+        mut self,
+        rate_limited_delta_flags: VideoEncodeRateLimitedQuantizationMapFlagsNV,
+    ) -> Self {
+        self.value.rate_limited_delta_flags = rate_limited_delta_flags;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeRateLimitedQuantizationMapCapabilitiesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder {
+    type Target = VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeRateLimitedQuantizationMapCapabilitiesNVBuilder {
+    type Target = VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeRateLimitedQuantizationMapInfoNV {
+    type Target = VideoEncodeRateLimitedQuantizationMapInfoNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for VideoEncodeRateLimitedQuantizationMapInfoNV {
+    type Builder = VideoEncodeRateLimitedQuantizationMapInfoNVBuilder;
+}
+
+/// A builder for a [`VideoEncodeRateLimitedQuantizationMapInfoNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct VideoEncodeRateLimitedQuantizationMapInfoNVBuilder {
+    value: VideoEncodeRateLimitedQuantizationMapInfoNV,
+}
+
+impl VideoEncodeRateLimitedQuantizationMapInfoNVBuilder {
+    #[inline]
+    pub fn rate_limited(mut self, rate_limited: bool) -> Self {
+        self.value.rate_limited = rate_limited as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> VideoEncodeRateLimitedQuantizationMapInfoNV {
+        self.value
+    }
+}
+
+impl ops::Deref for VideoEncodeRateLimitedQuantizationMapInfoNVBuilder {
+    type Target = VideoEncodeRateLimitedQuantizationMapInfoNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for VideoEncodeRateLimitedQuantizationMapInfoNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for VideoEncodeRateLimitedQuantizationMapInfoNVBuilder {
+    type Target = VideoEncodeRateLimitedQuantizationMapInfoNV;
 
     #[inline]
     fn into(self) -> Self::Target {
@@ -110956,6 +112437,7 @@ unsafe impl Cast for VideoReferenceSlotInfoKHRBuilder<'_> {
 /// A Vulkan struct that can be used to extend a [`VideoSessionCreateInfoKHR`].
 pub unsafe trait ExtendsVideoSessionCreateInfoKHR: fmt::Debug {}
 unsafe impl ExtendsVideoSessionCreateInfoKHR for VideoEncodeAV1SessionCreateInfoKHR {}
+unsafe impl ExtendsVideoSessionCreateInfoKHR for VideoEncodeDownsampledPicturesSessionCreateInfoNV {}
 unsafe impl ExtendsVideoSessionCreateInfoKHR for VideoEncodeH264SessionCreateInfoKHR {}
 unsafe impl ExtendsVideoSessionCreateInfoKHR for VideoEncodeH265SessionCreateInfoKHR {}
 unsafe impl ExtendsVideoSessionCreateInfoKHR for VideoEncodeSessionIntraRefreshCreateInfoKHR {}
@@ -112648,6 +114130,76 @@ impl ops::DerefMut for XlibSurfaceCreateInfoKHRBuilder<'_> {
 
 unsafe impl Cast for XlibSurfaceCreateInfoKHRBuilder<'_> {
     type Target = XlibSurfaceCreateInfoKHR;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self.value
+    }
+}
+
+unsafe impl Cast for YcbcrImageMipmapsImageFormatPropertiesNV {
+    type Target = YcbcrImageMipmapsImageFormatPropertiesNV;
+
+    #[inline]
+    fn into(self) -> Self::Target {
+        self
+    }
+}
+
+impl HasBuilder<'static> for YcbcrImageMipmapsImageFormatPropertiesNV {
+    type Builder = YcbcrImageMipmapsImageFormatPropertiesNVBuilder;
+}
+
+/// A builder for a [`YcbcrImageMipmapsImageFormatPropertiesNV`].
+#[repr(transparent)]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct YcbcrImageMipmapsImageFormatPropertiesNVBuilder {
+    value: YcbcrImageMipmapsImageFormatPropertiesNV,
+}
+
+impl YcbcrImageMipmapsImageFormatPropertiesNVBuilder {
+    #[inline]
+    pub fn multi_level_views(mut self, multi_level_views: bool) -> Self {
+        self.value.multi_level_views = multi_level_views as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn multi_level_ycbcr_conversion(mut self, multi_level_ycbcr_conversion: bool) -> Self {
+        self.value.multi_level_ycbcr_conversion = multi_level_ycbcr_conversion as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn precise_level_dimensions(mut self, precise_level_dimensions: bool) -> Self {
+        self.value.precise_level_dimensions = precise_level_dimensions as Bool32;
+        self
+    }
+
+    #[inline]
+    pub fn build(self) -> YcbcrImageMipmapsImageFormatPropertiesNV {
+        self.value
+    }
+}
+
+impl ops::Deref for YcbcrImageMipmapsImageFormatPropertiesNVBuilder {
+    type Target = YcbcrImageMipmapsImageFormatPropertiesNV;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.value
+    }
+}
+
+impl ops::DerefMut for YcbcrImageMipmapsImageFormatPropertiesNVBuilder {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.value
+    }
+}
+
+unsafe impl Cast for YcbcrImageMipmapsImageFormatPropertiesNVBuilder {
+    type Target = YcbcrImageMipmapsImageFormatPropertiesNV;
 
     #[inline]
     fn into(self) -> Self::Target {
