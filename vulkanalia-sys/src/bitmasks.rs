@@ -919,6 +919,7 @@ bitflags! {
         const SYNC_FD = 1 << 4;
         const SCI_SYNC_OBJ_NV = 1 << 5;
         const ZIRCON_EVENT_FUCHSIA = 1 << 7;
+        const DRM_SYNCOBJ_EXT = 1 << 8;
     }
 }
 
@@ -1768,6 +1769,7 @@ bitflags! {
         const PER_LAYER_FRAGMENT_DENSITY_VALVE = 1 << 40;
         const OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR = 1 << 41;
         const _64_BIT_INDEXING_EXT = 1 << 43;
+        const RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX = 1 << 47;
     }
 }
 
@@ -1950,7 +1952,7 @@ bitflags! {
         const INVOCATION_MASK_HUAWEI = 1 << 40;
         const CLUSTER_CULLING_SHADER_HUAWEI = 1 << 41;
         const DATA_GRAPH_ARM = 1 << 42;
-        const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV = 1 << 44;
+        const CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT = 1 << 44;
         const MEMORY_DECOMPRESSION_EXT = 1 << 45;
         const COPY_INDIRECT_KHR = 1 << 46;
     }
@@ -2718,6 +2720,50 @@ bitflags! {
 }
 
 bitflags! {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeDownsampleFactorFlagsNV.html>
+    #[repr(transparent)]
+    #[derive(Default)]
+    pub struct VideoEncodeDownsampleFactorFlagsNV: Flags {
+        const _2X2 = 1;
+        const _4X4 = 1 << 1;
+        const _8X8 = 1 << 2;
+        const _16X16 = 1 << 3;
+    }
+}
+
+bitflags! {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeDownsampledPictureComponentFlagsNV.html>
+    #[repr(transparent)]
+    #[derive(Default)]
+    pub struct VideoEncodeDownsampledPictureComponentFlagsNV: Flags {
+        const LUMA = 1;
+        const CHROMA = 1 << 1;
+    }
+}
+
+bitflags! {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeDownsampledPicturesCapabilityFlagsNV.html>
+    #[repr(transparent)]
+    #[derive(Default)]
+    pub struct VideoEncodeDownsampledPicturesCapabilityFlagsNV: Flags {
+        const DOWNSAMPLED_INPUT = 1;
+        const IMPLEMENTATION_DOWNSAMPLING = 1 << 1;
+        const ENCODE_INPUT_MARGIN_READ = 1 << 2;
+        const DOWNSAMPLED_MARGIN_READ = 1 << 3;
+    }
+}
+
+bitflags! {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeDownsampledReferenceSourceFlagsNV.html>
+    #[repr(transparent)]
+    #[derive(Default)]
+    pub struct VideoEncodeDownsampledReferenceSourceFlagsNV: Flags {
+        const NONE = 0;
+        const IMPLEMENTATION = 1 << 2;
+    }
+}
+
+bitflags! {
     /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeFeedbackFlagsKHR.html>
     #[repr(transparent)]
     #[derive(Default)]
@@ -2935,6 +2981,16 @@ bitflags! {
 }
 
 bitflags! {
+    /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeRateLimitedQuantizationMapFlagsNV.html>
+    #[repr(transparent)]
+    #[derive(Default)]
+    pub struct VideoEncodeRateLimitedQuantizationMapFlagsNV: Flags {
+        const LIMIT_NEGATIVE_DELTAS = 1;
+        const LIMIT_POSITIVE_DELTAS = 1 << 1;
+    }
+}
+
+bitflags! {
     /// <https://www.khronos.org/registry/vulkan/specs/latest/man/html/VkVideoEncodeRgbChromaOffsetFlagsVALVE.html>
     #[repr(transparent)]
     #[derive(Default)]
@@ -2998,6 +3054,7 @@ bitflags! {
         const ALLOW_ENCODE_QUANTIZATION_DELTA_MAP = 1 << 3;
         const ALLOW_ENCODE_EMPHASIS_MAP = 1 << 4;
         const INLINE_SESSION_PARAMETERS = 1 << 5;
+        const ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV = 1 << 7;
     }
 }
 
